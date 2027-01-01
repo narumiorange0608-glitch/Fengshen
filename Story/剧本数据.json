@@ -1,0 +1,1527 @@
+{
+ "format": "fengshen-story",
+ "version": 4,
+ "savedAt": 1798679290713,
+ "scenes": [
+  {
+   "id": "sc_pre",
+   "name": "痛打夜叉_战前",
+   "kind": "event",
+   "bg": "bgp",
+   "bgm": "",
+   "note": "",
+   "next": "S:sc_battle",
+   "events": [
+    {
+     "id": "mya24jzz29yix",
+     "t": "narr",
+     "text": "暑往寒来，不觉七载\n时逢旱年，连月酷暑难耐\n哪吒心烦气燥，要去关外玩耍\n殷氏放心不下\n便派金霞带着家丁一同前往",
+     "style": "画面中央",
+     "hold": 3
+    },
+    {
+     "id": "mya246li7gxza",
+     "t": "act",
+     "char": "ch_JinXia",
+     "act": "出现",
+     "x": 2,
+     "y": 90,
+     "face": "右",
+     "sec": 0,
+     "note": ""
+    },
+    {
+     "id": "mya552stngg0y",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "出现",
+     "x": 7,
+     "y": 61,
+     "face": "右",
+     "mood": "ch_Nezha_happy",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya337psuuh4h",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "跑到",
+     "x": 45,
+     "y": 30,
+     "face": "右",
+     "sec": 2,
+     "note": "",
+     "mood": "ch_Nezha_happy"
+    },
+    {
+     "id": "mya33ny3oqord",
+     "t": "say",
+     "char": "ch_JinXia",
+     "alias": "",
+     "pic": "mya4ziw6o1psi",
+     "text": "公子！你慢些！",
+     "hide": false
+    },
+    {
+     "id": "mya23qz0d0dhv",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "转向",
+     "x": 10,
+     "y": 62,
+     "face": "左",
+     "sec": 0,
+     "note": "",
+     "sync": false,
+     "mood": "ch_Nezha_happy"
+    },
+    {
+     "id": "mya5839xzeefx",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "mya5a8yg1zscr",
+     "text": "金霞快来！这水可凉！",
+     "hide": false
+    },
+    {
+     "id": "mya51l3rjl42d",
+     "t": "act",
+     "char": "ch_JinXia",
+     "act": "跑到",
+     "x": 33,
+     "y": 34,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 2,
+     "note": "",
+     "sync": false
+    },
+    {
+     "id": "mya5cjuzrx0hp",
+     "t": "say",
+     "char": "ch_JinXia",
+     "alias": "",
+     "pic": "mya4zjatc8txz",
+     "text": "公子千万小心，若伤了自己，将军又要怪罪了",
+     "hide": false
+    },
+    {
+     "id": "mya5gfxqpysiu",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "mya5a8yg1zscr",
+     "text": "不妨！我且洗个澡！",
+     "hide": false
+    },
+    {
+     "id": "mya7kbsny4tth",
+     "t": "cg",
+     "act": "显示",
+     "img": "mya6b6ky9runm",
+     "stay": "停几秒后收起",
+     "hold": 1,
+     "trans": "淡入淡出",
+     "sec": 1,
+     "fit": "铺满",
+     "note": ""
+    },
+    {
+     "id": "mya7euziudsj8",
+     "t": "narr",
+     "text": "哪吒坐在水上\n手中法宝在海里搅动\n搅得江河晃动，乾坤震撼",
+     "style": "画面中央",
+     "hold": 1,
+     "sync": true
+    },
+    {
+     "id": "mya5mn2ett7db",
+     "t": "cg",
+     "act": "显示",
+     "img": "mya6b6ky9runm",
+     "stay": "停几秒后收起",
+     "hold": 2,
+     "trans": "淡入淡出",
+     "sec": 1,
+     "fit": "铺满",
+     "note": ""
+    },
+    {
+     "id": "mya6sznbatisx",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "消失",
+     "x": 50,
+     "y": 80,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya6tji453stm",
+     "t": "act",
+     "char": "ch_JinXia",
+     "act": "消失",
+     "x": 50,
+     "y": 80,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya6rpkvqwb30",
+     "t": "bg",
+     "img": "mya6s2rv45nxc",
+     "trans": "淡入淡出",
+     "sec": 1,
+     "sync": true
+    },
+    {
+     "id": "mya6txvd2bs8w",
+     "t": "act",
+     "char": "mya73sroa6uij",
+     "act": "出现",
+     "x": 50,
+     "y": 52,
+     "face": "正面",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": ""
+    },
+    {
+     "id": "mya6u7if6nncc",
+     "t": "say",
+     "char": "mya73sroa6uij",
+     "alias": "",
+     "pic": "",
+     "text": "怎回事？！\n算来地不该动......为何宫殿摇晃？",
+     "hide": false
+    },
+    {
+     "id": "mya7kygs3lk60",
+     "t": "fx",
+     "fx": "震动",
+     "sec": 2,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya7tfgrh5w1h",
+     "t": "say",
+     "char": "mya73sroa6uij",
+     "alias": "",
+     "pic": "mya74439r0tfv",
+     "text": "李艮！李艮何在！",
+     "hide": false
+    },
+    {
+     "id": "mya8fnz07ftq8",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "出现",
+     "x": 16,
+     "y": 55,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": ""
+    },
+    {
+     "id": "mya8gegqwz1c3",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "跑到",
+     "x": 40,
+     "y": 61,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 2,
+     "note": ""
+    },
+    {
+     "id": "mya8h9y49bvoj",
+     "t": "say",
+     "char": "ch_YeCha",
+     "alias": "",
+     "pic": "mya92g5heq967",
+     "text": "末将在！",
+     "hide": false
+    },
+    {
+     "id": "mya8istg1icq7",
+     "t": "say",
+     "char": "mya73sroa6uij",
+     "alias": "",
+     "pic": "",
+     "text": "速去查探何物作怪，震得我龙宫天翻地覆！",
+     "hide": false
+    },
+    {
+     "id": "mya8ktee4y4z8",
+     "t": "say",
+     "char": "ch_YeCha",
+     "alias": "",
+     "pic": "mya92g5heq967",
+     "text": "遵命！",
+     "hide": false
+    },
+    {
+     "id": "mya8lcm7cuoe1",
+     "t": "bg",
+     "img": "bgp",
+     "trans": "淡入淡出",
+     "sec": 2,
+     "sync": false
+    },
+    {
+     "id": "mya8lhraf5p2e",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "消失",
+     "x": 50,
+     "y": 80,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya8lsoio9spq",
+     "t": "act",
+     "char": "mya73sroa6uij",
+     "act": "消失",
+     "x": 50,
+     "y": 80,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya8nonopsasx",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "出现",
+     "x": 53,
+     "y": 31,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya8oa6dhkvi3",
+     "t": "act",
+     "char": "ch_JinXia",
+     "act": "出现",
+     "x": 66,
+     "y": 33,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya8ou9u48jzy",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "",
+     "text": "金霞，你可听到甚么声音？",
+     "hide": false
+    },
+    {
+     "id": "mya8p9mjbfsaz",
+     "t": "say",
+     "char": "ch_JinXia",
+     "alias": "",
+     "pic": "mya4ziw6o1psi",
+     "text": "嗯？声音......?",
+     "hide": false
+    },
+    {
+     "id": "mya8pt1u89lis",
+     "t": "cg",
+     "act": "显示",
+     "img": "myav5wsg8a3ak",
+     "stay": "停几秒后收起",
+     "hold": 1,
+     "trans": "淡入淡出",
+     "sec": 1,
+     "fit": "铺满",
+     "note": ""
+    },
+    {
+     "id": "mya9f30a9ehan",
+     "t": "narr",
+     "text": "水底忽然飞出一物\n面如蓝靛，发似朱砂\n哪吒赶忙收了法宝，正起身形",
+     "style": "画面中央",
+     "hold": 0,
+     "sync": true
+    },
+    {
+     "id": "mya9syoea7rfl",
+     "t": "cg",
+     "act": "显示",
+     "img": "myav5wsg8a3ak",
+     "stay": "停几秒后收起",
+     "hold": 2,
+     "trans": "淡入淡出",
+     "sec": 1,
+     "fit": "铺满",
+     "note": ""
+    },
+    {
+     "id": "mya9ummy9h1p2",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "转向",
+     "x": 50,
+     "y": 80,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 1,
+     "note": "",
+     "sync": false
+    },
+    {
+     "id": "mya9v27ecfkhp",
+     "t": "act",
+     "char": "ch_JinXia",
+     "act": "转向",
+     "x": 50,
+     "y": 80,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 1,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "mya9vcgt499wt",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "出现",
+     "x": 40,
+     "y": 29,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": false
+    },
+    {
+     "id": "mya9swjaz35ad",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "mya5a922hmb24",
+     "text": "你这畜生，是个甚么东西？",
+     "hide": false
+    },
+    {
+     "id": "mya9vygxduvlp",
+     "t": "say",
+     "char": "ch_YeCha",
+     "alias": "",
+     "pic": "mya92g1m6mokt",
+     "text": "我乃龙君座下巡海夜叉！\n你是哪家的毛头小子，也敢骂我畜生？看枪！",
+     "hide": false
+    },
+    {
+     "id": "mya9ymbp6l1oc",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "攻击",
+     "x": 50,
+     "y": 80,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 1,
+     "note": ""
+    },
+    {
+     "id": "myaa317bk92g3",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "其他动作",
+     "x": 50,
+     "y": 80,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 1,
+     "note": "向后闪开"
+    },
+    {
+     "id": "myaa1ejfo4kax",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "myab3gvyi3gm1",
+     "text": "好畜生，还想伤我？\n我来会会你！",
+     "hide": false
+    }
+   ]
+  },
+  {
+   "id": "sc_battle",
+   "name": "痛打夜叉_战斗",
+   "kind": "battle",
+   "note": "Unity 里已经做好的战斗场景。",
+   "win": "S:sc_post",
+   "lose": "end"
+  },
+  {
+   "id": "sc_post",
+   "name": "痛打夜叉_战后",
+   "kind": "event",
+   "bg": "bgp",
+   "bgm": "",
+   "note": "",
+   "next": "end",
+   "events": [
+    {
+     "id": "myaasg5rya1cv",
+     "t": "cg",
+     "act": "显示",
+     "img": "myaqvieg4wwoy",
+     "stay": "停几秒后收起",
+     "hold": 1,
+     "trans": "直接切换",
+     "sec": 0,
+     "fit": "铺满",
+     "note": ""
+    },
+    {
+     "id": "myaaungdq77uz",
+     "t": "narr",
+     "text": "哪吒杀了夜叉\n将其踩在脚下",
+     "style": "画面中央",
+     "hold": 0,
+     "sync": true
+    },
+    {
+     "id": "myaavw98gbiyi",
+     "t": "cg",
+     "act": "显示",
+     "img": "myaqvieg4wwoy",
+     "stay": "停几秒后收起",
+     "hold": 2,
+     "trans": "淡入淡出",
+     "sec": 1,
+     "fit": "铺满",
+     "note": ""
+    },
+    {
+     "id": "myaa8dgkkstn8",
+     "t": "act",
+     "char": "ch_Nezha",
+     "act": "出现",
+     "x": 55,
+     "y": 60,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": ""
+    },
+    {
+     "id": "myaa8xsweowj8",
+     "t": "act",
+     "char": "ch_JinXia",
+     "act": "出现",
+     "x": 75,
+     "y": 62,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "myaa9vjwssd82",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "出现",
+     "x": 44,
+     "y": 59,
+     "face": "左",
+     "mood": "",
+     "move": "",
+     "sec": 1,
+     "note": "",
+     "sync": true
+    },
+    {
+     "id": "myaaarzyhezvv",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "倒下",
+     "x": 50,
+     "y": 80,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 1,
+     "note": "Sprite里有倒下素材",
+     "sync": true
+    },
+    {
+     "id": "myaa7s0pqlnav",
+     "t": "say",
+     "char": "ch_YeCha",
+     "alias": "",
+     "pic": "mya92fxug7fdp",
+     "text": "我...我怎会！",
+     "hide": false
+    },
+    {
+     "id": "myaab16vqbijx",
+     "t": "act",
+     "char": "ch_YeCha",
+     "act": "消失",
+     "x": 50,
+     "y": 80,
+     "face": "右",
+     "mood": "",
+     "move": "",
+     "sec": 0,
+     "note": ""
+    },
+    {
+     "id": "myaa5r9y8kew7",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "myaatw28t467u",
+     "text": "嘁，还以为有多大本事。\n怪畜生，把我乾坤圈都污了。",
+     "hide": false
+    },
+    {
+     "id": "myaab9dovrd97",
+     "t": "say",
+     "char": "ch_JinXia",
+     "alias": "",
+     "pic": "mya4zizot73ni",
+     "text": "公子，这怪物说他属龙君座下。\n我们此番杀了它，恐会生出事端...",
+     "hide": false
+    },
+    {
+     "id": "myaacsnrrgf4b",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "myaamoye5au3l",
+     "text": "龙君？那又何妨！\n插标卖首之辈，来一个我杀一个！",
+     "hide": false
+    },
+    {
+     "id": "myab09qzezf8i",
+     "t": "say",
+     "char": "ch_Nezha",
+     "alias": "",
+     "pic": "myaamoye5au3l",
+     "text": "况且，是这畜生先惹的我！\n我若不杀它，难道乖乖等死不成？",
+     "hide": false
+    },
+    {
+     "id": "myaaeoa98stdk",
+     "t": "say",
+     "char": "ch_JinXia",
+     "alias": "",
+     "pic": "",
+     "text": ".......",
+     "hide": false
+    },
+    {
+     "id": "myaah4irxxoiq",
+     "t": "say",
+     "char": "ch_JinXia",
+     "alias": "",
+     "pic": "mya4zizot73ni",
+     "text": "(师兄的杀性越发重了。此事须向师父禀告才是...)",
+     "hide": false
+    }
+   ]
+  }
+ ],
+ "chars": [
+  {
+   "id": "ch_Nezha",
+   "name": "哪吒",
+   "side": "ally",
+   "slot": "左",
+   "note": "",
+   "pics": [
+    {
+     "id": "mya5a8uztbdl6",
+     "name": "惊讶",
+     "img": "myaub0n5t8qdk"
+    },
+    {
+     "id": "mya5a8yg1zscr",
+     "name": "开心",
+     "img": "myaqae7pi7v2h"
+    },
+    {
+     "id": "mya5a922hmb24",
+     "name": "严肃",
+     "img": "myaub8x6yeonf"
+    },
+    {
+     "id": "mya5a95sdxbxa",
+     "name": "微笑",
+     "img": "myaube0zy2363"
+    },
+    {
+     "id": "mya5a99fzubpi",
+     "name": "悲伤",
+     "img": "myaubhp64zg0a"
+    },
+    {
+     "id": "mya5a9dnj06co",
+     "name": "焦急",
+     "img": "myaubn4aqjs09"
+    },
+    {
+     "id": "myaamoye5au3l",
+     "name": "邪笑",
+     "img": "myaubqxurxz4e"
+    },
+    {
+     "id": "myaatw28t467u",
+     "name": "鄙夷",
+     "img": "myaubufx5z5g3"
+    },
+    {
+     "id": "myab3gvyi3gm1",
+     "name": "愤怒",
+     "img": "myaubz9qjqhvp"
+    }
+   ],
+   "moves": [
+    {
+     "id": "ch_Nezha_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "ch_Nezha_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "ch_Nezha_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "ch_Nezha_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "ch_Nezha_attack",
+     "k": "attack",
+     "name": "攻击"
+    }
+   ],
+   "faces": [
+    {
+     "id": "ch_Nezha_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "ch_Nezha_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "ch_Nezha_stand|ch_Nezha_serious": {
+     "frames": [
+      "Nezha_Side"
+     ],
+     "cols": 1
+    },
+    "ch_Nezha_run|ch_Nezha_serious": {
+     "frames": [
+      "Nezha_Run_0",
+      "Nezha_Run_1",
+      "Nezha_Run_2",
+      "Nezha_Run_3"
+     ],
+     "cols": 1
+    },
+    "ch_Nezha_run|ch_Nezha_happy": {
+     "frames": [
+      "nzhappy_run_1",
+      "nzhappy_run_2",
+      "nzhappy_run_3",
+      "nzhappy_run_4"
+     ],
+     "cols": 1
+    },
+    "ch_Nezha_front|ch_Nezha_serious": {
+     "frames": [
+      "Nezha_Front"
+     ],
+     "cols": 1
+    },
+    "ch_Nezha_stand|ch_Nezha_happy": {
+     "frames": [
+      "myaqd4qc7p0yz"
+     ],
+     "cols": 1
+    }
+   }
+  },
+  {
+   "id": "ch_JinXia",
+   "name": "金霞",
+   "side": "ally",
+   "slot": "左",
+   "note": "",
+   "pics": [
+    {
+     "id": "mya4ziw6o1psi",
+     "name": "惊讶",
+     "img": "myauk2b37emte"
+    },
+    {
+     "id": "mya4zizot73ni",
+     "name": "严肃",
+     "img": "myaujy9c8tard"
+    },
+    {
+     "id": "mya4zj3glcqn2",
+     "name": "悲伤",
+     "img": "myaujskddgm8f"
+    },
+    {
+     "id": "mya4zj74es11r",
+     "name": "微笑",
+     "img": "myaukekoqolsf"
+    },
+    {
+     "id": "mya4zjatc8txz",
+     "name": "焦急",
+     "img": "myaukr840rwuh"
+    }
+   ],
+   "moves": [
+    {
+     "id": "ch_JinXia_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "ch_JinXia_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "ch_JinXia_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "ch_JinXia_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "ch_JinXia_attack",
+     "k": "attack",
+     "name": "攻击"
+    }
+   ],
+   "faces": [
+    {
+     "id": "ch_JinXia_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "ch_JinXia_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "ch_JinXia_stand|ch_JinXia_serious": {
+     "frames": [
+      "JinXia_Side"
+     ],
+     "cols": 1
+    },
+    "ch_JinXia_run|ch_JinXia_serious": {
+     "frames": [
+      "JinXia_Run_0",
+      "JinXia_Run_1",
+      "JinXia_Run_2",
+      "JinXia_Run_3"
+     ],
+     "cols": 1
+    },
+    "ch_JinXia_front|ch_JinXia_serious": {
+     "frames": [
+      "JinXia_Front"
+     ],
+     "cols": 1
+    }
+   }
+  },
+  {
+   "id": "ch_JiaDing",
+   "name": "家丁",
+   "side": "ally",
+   "slot": "左",
+   "note": "",
+   "pics": [],
+   "moves": [
+    {
+     "id": "ch_JiaDing_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "ch_JiaDing_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "ch_JiaDing_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "ch_JiaDing_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "ch_JiaDing_attack",
+     "k": "attack",
+     "name": "攻击"
+    }
+   ],
+   "faces": [
+    {
+     "id": "ch_JiaDing_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "ch_JiaDing_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "ch_JiaDing_stand|ch_JiaDing_serious": {
+     "frames": [
+      "JiaDing_Side"
+     ],
+     "cols": 1
+    },
+    "ch_JiaDing_run|ch_JiaDing_serious": {
+     "frames": [
+      "JiaDing_Run_0",
+      "JiaDing_Run_1",
+      "JiaDing_Run_2"
+     ],
+     "cols": 1
+    },
+    "ch_JiaDing_front|ch_JiaDing_serious": {
+     "frames": [
+      "JiaDing_Front"
+     ],
+     "cols": 1
+    }
+   }
+  },
+  {
+   "id": "ch_XiaBing",
+   "name": "虾兵",
+   "side": "enemy",
+   "slot": "右",
+   "note": "",
+   "pics": [],
+   "moves": [
+    {
+     "id": "ch_XiaBing_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "ch_XiaBing_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "ch_XiaBing_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "ch_XiaBing_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "ch_XiaBing_attack",
+     "k": "attack",
+     "name": "攻击"
+    }
+   ],
+   "faces": [
+    {
+     "id": "ch_XiaBing_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "ch_XiaBing_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "ch_XiaBing_stand|ch_XiaBing_serious": {
+     "frames": [
+      "XiaBing_Side"
+     ],
+     "cols": 1
+    },
+    "ch_XiaBing_run|ch_XiaBing_serious": {
+     "frames": [
+      "XiaBing_Run_0",
+      "XiaBing_Run_1",
+      "XiaBing_Run_2"
+     ],
+     "cols": 1
+    },
+    "ch_XiaBing_front|ch_XiaBing_serious": {
+     "frames": [
+      "XiaBing_Front"
+     ],
+     "cols": 1
+    }
+   }
+  },
+  {
+   "id": "ch_XieJiang",
+   "name": "蟹将",
+   "side": "enemy",
+   "slot": "右",
+   "note": "",
+   "pics": [],
+   "moves": [
+    {
+     "id": "ch_XieJiang_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "ch_XieJiang_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "ch_XieJiang_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "ch_XieJiang_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "ch_XieJiang_attack",
+     "k": "attack",
+     "name": "攻击"
+    }
+   ],
+   "faces": [
+    {
+     "id": "ch_XieJiang_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "ch_XieJiang_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "ch_XieJiang_stand|ch_XieJiang_serious": {
+     "frames": [
+      "XieJiang_Side"
+     ],
+     "cols": 1
+    },
+    "ch_XieJiang_run|ch_XieJiang_serious": {
+     "frames": [
+      "XieJiang_Run_0",
+      "XieJiang_Run_1",
+      "XieJiang_Run_2"
+     ],
+     "cols": 1
+    },
+    "ch_XieJiang_front|ch_XieJiang_serious": {
+     "frames": [
+      "XieJiang_Front"
+     ],
+     "cols": 1
+    }
+   }
+  },
+  {
+   "id": "ch_YeCha",
+   "name": "夜叉",
+   "side": "enemy",
+   "slot": "右",
+   "note": "",
+   "pics": [
+    {
+     "id": "mya92fxug7fdp",
+     "name": "痛苦",
+     "img": "myaut6u3j1q2q"
+    },
+    {
+     "id": "mya92g1m6mokt",
+     "name": "愤怒",
+     "img": "myaut9g8bmju7"
+    },
+    {
+     "id": "mya92g5heq967",
+     "name": "平静",
+     "img": "myautbg8khhcw"
+    }
+   ],
+   "moves": [
+    {
+     "id": "ch_YeCha_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "ch_YeCha_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "ch_YeCha_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "ch_YeCha_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "ch_YeCha_attack",
+     "k": "attack",
+     "name": "攻击"
+    },
+    {
+     "id": "myaaycjb0j93t",
+     "k": "",
+     "name": "倒下"
+    }
+   ],
+   "faces": [
+    {
+     "id": "ch_YeCha_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "ch_YeCha_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "ch_YeCha_stand|ch_YeCha_serious": {
+     "frames": [
+      "YeCha_Side"
+     ],
+     "cols": 1
+    },
+    "ch_YeCha_run|ch_YeCha_serious": {
+     "frames": [
+      "YeCha_Run_0",
+      "YeCha_Run_1",
+      "YeCha_Run_2",
+      "YeCha_Run_3"
+     ],
+     "cols": 1
+    },
+    "ch_YeCha_front|ch_YeCha_serious": {
+     "frames": [
+      "YeCha_Front"
+     ],
+     "cols": 1
+    },
+    "myaaycjb0j93t|ch_YeCha_serious": {
+     "frames": [
+      "myaayiug35pta"
+     ],
+     "cols": 1
+    }
+   }
+  },
+  {
+   "id": "mya73sroa6uij",
+   "name": "龙王",
+   "side": "other",
+   "slot": "右",
+   "note": "",
+   "pics": [
+    {
+     "id": "mya74439r0tfv",
+     "name": "平静",
+     "img": "myausv7vcewik"
+    },
+    {
+     "id": "mya7447bppctd",
+     "name": "愤怒",
+     "img": "myausxqxsxxfm"
+    },
+    {
+     "id": "mya744b7nled3",
+     "name": "痛苦",
+     "img": "myauszh3cjxkf"
+    }
+   ],
+   "moves": [
+    {
+     "id": "mya73sroa6uij_stand",
+     "k": "stand",
+     "name": "站立"
+    },
+    {
+     "id": "mya73sroa6uij_front",
+     "k": "front",
+     "name": "正面站立"
+    },
+    {
+     "id": "mya73sroa6uij_run",
+     "k": "run",
+     "name": "奔跑"
+    },
+    {
+     "id": "mya73sroa6uij_walk",
+     "k": "walk",
+     "name": "行走"
+    },
+    {
+     "id": "mya73sroa6uij_attack",
+     "k": "attack",
+     "name": "攻击"
+    }
+   ],
+   "faces": [
+    {
+     "id": "mya73sroa6uij_serious",
+     "k": "serious",
+     "name": "严肃"
+    },
+    {
+     "id": "mya73sroa6uij_happy",
+     "k": "happy",
+     "name": "开心"
+    }
+   ],
+   "cells": {
+    "mya73sroa6uij_stand|mya73sroa6uij_serious": {
+     "frames": [
+      "mya79yrrasp04"
+     ],
+     "cols": 1
+    },
+    "mya73sroa6uij_front|mya73sroa6uij_serious": {
+     "frames": [
+      "mya7a5nf1v3of"
+     ],
+     "cols": 1
+    }
+   }
+  }
+ ],
+ "assets": [
+  {
+   "w": 476,
+   "h": 704,
+   "id": "nzhappy_run_1",
+   "kind": "sprite",
+   "name": "哪吒_奔跑_开心_1",
+   "file": "Story/素材/Sprite/哪吒/奔跑_开心/哪吒_奔跑_开心_1.png",
+   "char": "ch_Nezha"
+  },
+  {
+   "w": 476,
+   "h": 704,
+   "id": "nzhappy_run_2",
+   "kind": "sprite",
+   "name": "哪吒_奔跑_开心_2",
+   "file": "Story/素材/Sprite/哪吒/奔跑_开心/哪吒_奔跑_开心_2.png",
+   "char": "ch_Nezha"
+  },
+  {
+   "w": 476,
+   "h": 704,
+   "id": "nzhappy_run_3",
+   "kind": "sprite",
+   "name": "哪吒_奔跑_开心_3",
+   "file": "Story/素材/Sprite/哪吒/奔跑_开心/哪吒_奔跑_开心_3.png",
+   "char": "ch_Nezha"
+  },
+  {
+   "w": 476,
+   "h": 704,
+   "id": "nzhappy_run_4",
+   "kind": "sprite",
+   "name": "哪吒_奔跑_开心_4",
+   "file": "Story/素材/Sprite/哪吒/奔跑_开心/哪吒_奔跑_开心_4.png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "mya6b6ky9runm",
+   "kind": "cg",
+   "name": "痛打夜叉_戏水",
+   "file": "Story/素材/插画/Gemini_Generated_Image_image_repair_179863743269.jpg"
+  },
+  {
+   "id": "mya6s2rv45nxc",
+   "kind": "bg",
+   "name": "龙宫_事件",
+   "file": "Story/素材/背景/Gemini_Generated_Image_427f56274e42e189_image_re.jpg"
+  },
+  {
+   "w": 1320,
+   "h": 1512,
+   "id": "mya79yrrasp04",
+   "kind": "sprite",
+   "name": "Gemini_Generated_Image_c372e5d76142ad2d",
+   "file": "Story/素材/Sprite/龙王/站立_严肃/Gemini_Generated_Image_c372e5d76142ad2d.png",
+   "char": "mya73sroa6uij"
+  },
+  {
+   "w": 1060,
+   "h": 1512,
+   "id": "mya7a5nf1v3of",
+   "kind": "sprite",
+   "name": "Gemini_Generated_Image_c372e5d76142ad2vd",
+   "file": "Story/素材/Sprite/龙王/正面站立_严肃/Gemini_Generated_Image_c372e5d76142ad2vd.png",
+   "char": "mya73sroa6uij"
+  },
+  {
+   "w": 2304,
+   "h": 1728,
+   "id": "myaayiug35pta",
+   "kind": "sprite",
+   "name": "Gemini_Generated_Image_e84ea263c688c460",
+   "file": "Story/素材/Sprite/夜叉/倒下_严肃/Gemini_Generated_Image_e84ea263c688c460.png",
+   "char": "ch_YeCha"
+  },
+  {
+   "id": "myaqae7pi7v2h",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image.png",
+   "char": "ch_Nezha"
+  },
+  {
+   "w": 863,
+   "h": 1151,
+   "id": "myaqd4qc7p0yz",
+   "kind": "sprite",
+   "name": "Gemini_Generated_Image (1)",
+   "file": "Story/素材/Sprite/哪吒/站立_开心/Gemini_Generated_Image (1).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaqvieg4wwoy",
+   "kind": "cg",
+   "name": "痛打夜叉_胜利",
+   "file": "Story/素材/插画/1798671915673_image_repair_1798671974668.jpg"
+  },
+  {
+   "id": "myaub0n5t8qdk",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (1)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (1).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaub8x6yeonf",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (4)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (4).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaube0zy2363",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (5)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (5).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaubhp64zg0a",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (8)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (8).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaubn4aqjs09",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (3)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (3).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaubqxurxz4e",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (7)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (7).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaubufx5z5g3",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (6)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (6).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaubz9qjqhvp",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image (2)",
+   "file": "Story/素材/立绘/哪吒/Gemini_Generated_Image (2).png",
+   "char": "ch_Nezha"
+  },
+  {
+   "id": "myaujskddgm8f",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image_5",
+   "file": "Story/素材/立绘/金霞/Gemini_Generated_Image_5.png",
+   "char": "ch_JinXia"
+  },
+  {
+   "id": "myaujy9c8tard",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image_3",
+   "file": "Story/素材/立绘/金霞/Gemini_Generated_Image_3.png",
+   "char": "ch_JinXia"
+  },
+  {
+   "id": "myauk2b37emte",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image_2",
+   "file": "Story/素材/立绘/金霞/Gemini_Generated_Image_2.png",
+   "char": "ch_JinXia"
+  },
+  {
+   "id": "myaukekoqolsf",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image",
+   "file": "Story/素材/立绘/金霞/Gemini_Generated_Image.png",
+   "char": "ch_JinXia"
+  },
+  {
+   "id": "myaukr840rwuh",
+   "kind": "portrait",
+   "name": "Gemini_Generated_Image_1",
+   "file": "Story/素材/立绘/金霞/Gemini_Generated_Image_1.png",
+   "char": "ch_JinXia"
+  },
+  {
+   "id": "myausv7vcewik",
+   "kind": "portrait",
+   "name": "1798678438224_Gemini_Generated_Image_1",
+   "file": "Story/素材/立绘/龙王/1798678438224_Gemini_Generated_Image_1.png",
+   "char": "mya73sroa6uij"
+  },
+  {
+   "id": "myausxqxsxxfm",
+   "kind": "portrait",
+   "name": "1798678279654_Gemini_Generated_Image_2",
+   "file": "Story/素材/立绘/龙王/1798678279654_Gemini_Generated_Image_2.png",
+   "char": "mya73sroa6uij"
+  },
+  {
+   "id": "myauszh3cjxkf",
+   "kind": "portrait",
+   "name": "1798678279654_Gemini_Generated_Image_3",
+   "file": "Story/素材/立绘/龙王/1798678279654_Gemini_Generated_Image_3.png",
+   "char": "mya73sroa6uij"
+  },
+  {
+   "id": "myaut6u3j1q2q",
+   "kind": "portrait",
+   "name": "1798678279654_Gemini_Generated_Image_1",
+   "file": "Story/素材/立绘/夜叉/1798678279654_Gemini_Generated_Image_1.png",
+   "char": "ch_YeCha"
+  },
+  {
+   "id": "myaut9g8bmju7",
+   "kind": "portrait",
+   "name": "1798678279654_Gemini_Generated_Image",
+   "file": "Story/素材/立绘/夜叉/1798678279654_Gemini_Generated_Image.png",
+   "char": "ch_YeCha"
+  },
+  {
+   "id": "myautbg8khhcw",
+   "kind": "portrait",
+   "name": "1798678438224_Gemini_Generated_Image",
+   "file": "Story/素材/立绘/夜叉/1798678438224_Gemini_Generated_Image.png",
+   "char": "ch_YeCha"
+  },
+  {
+   "id": "myav5wsg8a3ak",
+   "kind": "cg",
+   "name": "痛打夜叉_夜叉出海",
+   "file": "Story/素材/插画/MEITU_20261231_100418363.jpg"
+  }
+ ],
+ "hidden": [
+  "bgp_full"
+ ]
+}

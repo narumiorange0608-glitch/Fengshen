@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de7dc7f99c711b42aef003f4ea2842e, type: 3}
+  m_Name: FengshenSpriteLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Fengshen.FengshenSpriteLibrary
+  background: {fileID: 6285915883792666697, guid: 371647f25238e964eadd2290ec9ffc42, type: 3}
+  nezha: {fileID: 2168900467560900302, guid: 29d93725ffb1e4947a2b25196c36db1f, type: 3}
+  jinXia: {fileID: 1568812698840503942, guid: ddde4dce58339634fbbf68d8eb0e60d4, type: 3}
+  jiaDing: {fileID: 3554583378090717849, guid: 9bfa7ed8819574e48a598ce3b6c478b4, type: 3}
+  xiaBing: {fileID: -1456324627820451971, guid: 049e89c051d9e6742bfc00716b43ee2a, type: 3}
+  xieJiang: {fileID: -5426298844788960677, guid: 7cdb2f1fb97fc3a49b04395135283c7f, type: 3}
+  yeCha: {fileID: 7522414144470191657, guid: 22246f6409d537f49982be56c6badab6, type: 3}

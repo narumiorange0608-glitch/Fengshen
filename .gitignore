@@ -1,0 +1,41 @@
+# Unity 自动生成，打开项目时会重建
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# 打包结果和本地备份
+/[Bb]uild/
+/[Bb]uilds/
+/Backups/
+/Story/备份/
+*.apk
+*.aab
+*.unitypackage
+
+# 编辑器和其他版本管理工具
+.vs/
+.vscode/
+.idea/
+.plastic/
+ignore.conf
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.private
+*.private.meta
+
+# 本机设置和系统文件
+.claude/
+.DS_Store
+Thumbs.db
+Desktop.ini

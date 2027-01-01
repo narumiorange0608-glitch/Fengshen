@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: ef20fa07589fc9d40887b205c951fc8e
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Ma Shan Zheng
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: b5135ada0c9613d47becb0c3144fcfc7, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  subsetRecipes: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

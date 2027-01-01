@@ -1,0 +1,1700 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db492371f1d7e5d41a65d24c29d13ca6, type: 3}
+  m_Name: "\u75DB\u6253\u591C\u53C9_\u6218\u524D"
+  m_EditorClassIdentifier: Assembly-CSharp::Fengshen.FengshenStoryScript
+  title: "\u75DB\u6253\u591C\u53C9_\u6218\u524D"
+  background: bgp
+  nextScene: "\u75DB\u6253\u591C\u53C9_\u6218\u6597"
+  characters:
+  - id: ch_Nezha
+    name: "\u54EA\u5412"
+    side: ally
+    slot: "\u5DE6"
+    heightMultiplier: 1.04
+    shadowWidthScale: 1.3
+    portraits:
+    - id: mya5a8uztbdl6
+      name: "\u60CA\u8BB6"
+      sprite: {fileID: 21300000, guid: 240e85e95cbab5143866db8522bc68cd, type: 3}
+      flip: 0
+    - id: mya5a8yg1zscr
+      name: "\u5F00\u5FC3"
+      sprite: {fileID: 21300000, guid: c81c1b9bc6c466049b1b6ceb5acd6b0f, type: 3}
+      flip: 0
+    - id: mya5a922hmb24
+      name: "\u4E25\u8083"
+      sprite: {fileID: 21300000, guid: b4920d6e8d1cd5a48b90d54cad99cf17, type: 3}
+      flip: 0
+    - id: myab3gvyi3gm1
+      name: "\u6124\u6012"
+      sprite: {fileID: 21300000, guid: f671f77632fa0864a8b40071e2d50f4f, type: 3}
+      flip: 0
+    poses:
+    - name: "\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: ch_Nezha_stand
+      move: stand
+      mood: ch_Nezha_serious
+      frames:
+      - {fileID: 21300000, guid: 3d498eae4f7d49e43929d41c2618e74b, type: 3}
+      height: 1
+      footprint:
+        left: {x: 0.268, y: 0.04}
+        right: {x: 0.82, y: 0}
+        leftWidth: 0.207
+        rightWidth: 0.128
+      feetOnGround: 1
+    - name: "\u7AD9\u7ACB_\u5F00\u5FC3"
+      moveId: ch_Nezha_stand
+      move: stand
+      mood: ch_Nezha_happy
+      frames:
+      - {fileID: 21300000, guid: 07e726ae4c4735c4e849635596a03b99, type: 3}
+      height: 1.1229268
+      footprint:
+        left: {x: 0.26940903, y: 0.069504775}
+        right: {x: 0.7659328, y: 0.03214596}
+        leftWidth: 0.09385863
+        rightWidth: 0.10892236
+      feetOnGround: 1
+    - name: "\u6B63\u9762\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: ch_Nezha_front
+      move: front
+      mood: ch_Nezha_serious
+      frames:
+      - {fileID: 21300000, guid: c404925b2107e704a89ec20f2fef722e, type: 3}
+      height: 1.0674663
+      footprint:
+        left: {x: 0.333, y: 0.001}
+        right: {x: 0.682, y: 0.001}
+        leftWidth: 0.165
+        rightWidth: 0.165
+      feetOnGround: 1
+    - name: "\u5954\u8DD1_\u4E25\u8083"
+      moveId: ch_Nezha_run
+      move: run
+      mood: ch_Nezha_serious
+      frames:
+      - {fileID: 21300000, guid: 355c76a69b1f72f4c98591be1d981192, type: 3}
+      - {fileID: 21300000, guid: a46415587e00cbb45a396177aca234bc, type: 3}
+      - {fileID: 21300000, guid: 1dbde370e39427f45b80feda28806942, type: 3}
+      - {fileID: 21300000, guid: 05932680408338c44a11272899aa60d4, type: 3}
+      height: 0.9732644
+      footprint:
+        left: {x: 0.61, y: 0.011}
+        right: {x: 0.61, y: 0.011}
+        leftWidth: 0
+        rightWidth: 0
+      feetOnGround: 0
+    - name: "\u5954\u8DD1_\u5F00\u5FC3"
+      moveId: ch_Nezha_run
+      move: run
+      mood: ch_Nezha_happy
+      frames:
+      - {fileID: 21300000, guid: 36125b6bca3eb924baa522d73df046eb, type: 3}
+      - {fileID: 21300000, guid: 4acda15e5c0bf78438499e4ccf852d50, type: 3}
+      - {fileID: 21300000, guid: dca62448ff3b0b447829b32aa7a559d9, type: 3}
+      - {fileID: 21300000, guid: ca27d826760dffc43836dbb1bd34d58a, type: 3}
+      height: 1
+      footprint:
+        left: {x: 0.56, y: 0.011}
+        right: {x: 0.56, y: 0.011}
+        leftWidth: 0
+        rightWidth: 0
+      feetOnGround: 0
+  - id: ch_JinXia
+    name: "\u91D1\u971E"
+    side: ally
+    slot: "\u5DE6"
+    heightMultiplier: 1.04
+    shadowWidthScale: 1.65
+    portraits:
+    - id: mya4ziw6o1psi
+      name: "\u60CA\u8BB6"
+      sprite: {fileID: 21300000, guid: 6b3e94c46251653439aeec374c1d16d7, type: 3}
+      flip: 0
+    - id: mya4zjatc8txz
+      name: "\u7126\u6025"
+      sprite: {fileID: 21300000, guid: 8122328da32b2f6488a95c2609f9c9af, type: 3}
+      flip: 0
+    poses:
+    - name: "\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: ch_JinXia_stand
+      move: stand
+      mood: ch_JinXia_serious
+      frames:
+      - {fileID: 21300000, guid: 41aa6fadada1178479e71ef892d845c3, type: 3}
+      height: 1
+      footprint:
+        left: {x: 0.26, y: 0.001}
+        right: {x: 0.75, y: 0.017}
+        leftWidth: 0.195
+        rightWidth: 0.285
+      feetOnGround: 1
+    - name: "\u6B63\u9762\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: ch_JinXia_front
+      move: front
+      mood: ch_JinXia_serious
+      frames:
+      - {fileID: 21300000, guid: 9e68ff188660d1440b88bb8bf05ce763, type: 3}
+      height: 1.0078003
+      footprint:
+        left: {x: 0.244, y: 0.001}
+        right: {x: 0.715, y: 0.001}
+        leftWidth: 0.264
+        rightWidth: 0.262
+      feetOnGround: 1
+    - name: "\u5954\u8DD1_\u4E25\u8083"
+      moveId: ch_JinXia_run
+      move: run
+      mood: ch_JinXia_serious
+      frames:
+      - {fileID: 21300000, guid: d2692682370fd13418e7092dec5b19f3, type: 3}
+      - {fileID: 21300000, guid: 584443e81c449134eaedae674f244240, type: 3}
+      - {fileID: 21300000, guid: 4668bce4d701efc40802624f7e60a835, type: 3}
+      - {fileID: 21300000, guid: 43479df8077636a4a809d6ea57b6b9fb, type: 3}
+      height: 0.9768812
+      footprint:
+        left: {x: 0.551, y: 0.015}
+        right: {x: 0.551, y: 0.015}
+        leftWidth: 0
+        rightWidth: 0
+      feetOnGround: 0
+  - id: ch_YeCha
+    name: "\u591C\u53C9"
+    side: enemy
+    slot: "\u53F3"
+    heightMultiplier: 0.975
+    shadowWidthScale: 1.45
+    portraits:
+    - id: mya92g1m6mokt
+      name: "\u6124\u6012"
+      sprite: {fileID: 21300000, guid: e412d7bae59a1a94e948edae5ddf9557, type: 3}
+      flip: 0
+    - id: mya92g5heq967
+      name: "\u5E73\u9759"
+      sprite: {fileID: 21300000, guid: adde760554f874648b6f846891c935a7, type: 3}
+      flip: 0
+    poses:
+    - name: "\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: ch_YeCha_stand
+      move: stand
+      mood: ch_YeCha_serious
+      frames:
+      - {fileID: 21300000, guid: e016ef3fa126b1e4091a086b8701f440, type: 3}
+      height: 1
+      footprint:
+        left: {x: 0.135, y: 0}
+        right: {x: 0.599, y: 0.034}
+        leftWidth: 0.125
+        rightWidth: 0.189
+      feetOnGround: 1
+    - name: "\u6B63\u9762\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: ch_YeCha_front
+      move: front
+      mood: ch_YeCha_serious
+      frames:
+      - {fileID: 21300000, guid: 14bcb9618c5227849853ff3ef5d5d0cc, type: 3}
+      height: 1.0607554
+      footprint:
+        left: {x: 0.345, y: 0.001}
+        right: {x: 0.78, y: 0.001}
+        leftWidth: 0.212
+        rightWidth: 0.195
+      feetOnGround: 1
+    - name: "\u5954\u8DD1_\u4E25\u8083"
+      moveId: ch_YeCha_run
+      move: run
+      mood: ch_YeCha_serious
+      frames:
+      - {fileID: 21300000, guid: 0c3c4263b6396774ea703c2e4c0c8247, type: 3}
+      - {fileID: 21300000, guid: a5a7027697bf1224c887949b48895ea9, type: 3}
+      - {fileID: 21300000, guid: 817b065c1e15cc545ad132b51a17e9c0, type: 3}
+      - {fileID: 21300000, guid: 7fee7752b78419546b2cf2317da3fe1f, type: 3}
+      height: 1.0111457
+      footprint:
+        left: {x: 0.383, y: 0.011000001}
+        right: {x: 0.383, y: 0.011000001}
+        leftWidth: 0
+        rightWidth: 0
+      feetOnGround: 0
+    - name: "\u5012\u4E0B_\u4E25\u8083"
+      moveId: myaaycjb0j93t
+      move: down
+      mood: ch_YeCha_serious
+      frames:
+      - {fileID: 21300000, guid: f820d69814c6dca4389966379410366a, type: 3}
+      height: 1.4187192
+      footprint:
+        left: {x: 0.29188368, y: 0.24049768}
+        right: {x: 0.719401, y: 0.24049768}
+        leftWidth: 0.42751735
+        rightWidth: 0.42751735
+      feetOnGround: 0
+  - id: mya73sroa6uij
+    name: "\u9F99\u738B"
+    side: other
+    slot: "\u53F3"
+    heightMultiplier: 1.28
+    shadowWidthScale: 1.25
+    portraits:
+    - id: mya74439r0tfv
+      name: "\u5E73\u9759"
+      sprite: {fileID: 21300000, guid: 1e0c9176ffda2cb48a5ed888117cebb6, type: 3}
+      flip: 0
+    poses:
+    - name: "\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: mya73sroa6uij_stand
+      move: stand
+      mood: mya73sroa6uij_serious
+      frames:
+      - {fileID: 21300000, guid: ad50f172da570d146ad62719bbff5f7e, type: 3}
+      height: 1
+      footprint:
+        left: {x: 0.21363637, y: 0.056216933}
+        right: {x: 0.64810604, y: 0.085978836}
+        leftWidth: 0.10606061
+        rightWidth: 0.10530303
+      feetOnGround: 1
+    - name: "\u6B63\u9762\u7AD9\u7ACB_\u4E25\u8083"
+      moveId: mya73sroa6uij_front
+      move: front
+      mood: mya73sroa6uij_serious
+      frames:
+      - {fileID: 21300000, guid: 8a22bd7e9af487440adf4050099ce94c, type: 3}
+      height: 1
+      footprint:
+        left: {x: 0.3, y: 0.06415344}
+        right: {x: 0.68443394, y: 0.06481481}
+        leftWidth: 0.23018868
+        rightWidth: 0.16132076
+      feetOnGround: 1
+  events:
+  - number: 1
+    op: 1
+    sync: 0
+    action: 
+    character: 
+    alias: 
+    text: "\u6691\u5F80\u5BD2\u6765\uFF0C\u4E0D\u89C9\u4E03\u8F7D\n\u65F6\u9022\u65F1\u5E74\uFF0C\u8FDE\u6708\u9177\u6691\u96BE\u8010\n\u54EA\u5412\u5FC3\u70E6\u6C14\u71E5\uFF0C\u8981\u53BB\u5173\u5916\u73A9\u800D\n\u6BB7\u6C0F\u653E\u5FC3\u4E0D\u4E0B\n\u4FBF\u6D3E\u91D1\u971E\u5E26\u7740\u5BB6\u4E01\u4E00\u540C\u524D\u5F80"
+    centered: 1
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 3
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 2
+    op: 5
+    sync: 0
+    action: "\u51FA\u73B0"
+    character: ch_JinXia
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 2, y: 90}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 3
+    op: 5
+    sync: 1
+    action: "\u51FA\u73B0"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 7, y: 61}
+    facing: "\u53F3"
+    mood: ch_Nezha_happy
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 4
+    op: 5
+    sync: 0
+    action: "\u8DD1\u5230"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 45, y: 30}
+    facing: "\u53F3"
+    mood: ch_Nezha_happy
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 2
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 5
+    op: 0
+    sync: 0
+    action: 
+    character: ch_JinXia
+    alias: 
+    text: "\u516C\u5B50\uFF01\u4F60\u6162\u4E9B\uFF01"
+    centered: 0
+    system: 0
+    pic: mya4ziw6o1psi
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 6
+    op: 5
+    sync: 0
+    action: "\u8F6C\u5411"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 10, y: 62}
+    facing: "\u5DE6"
+    mood: ch_Nezha_happy
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 7
+    op: 0
+    sync: 0
+    action: 
+    character: ch_Nezha
+    alias: 
+    text: "\u91D1\u971E\u5FEB\u6765\uFF01\u8FD9\u6C34\u53EF\u51C9\uFF01"
+    centered: 0
+    system: 0
+    pic: mya5a8yg1zscr
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 8
+    op: 5
+    sync: 0
+    action: "\u8DD1\u5230"
+    character: ch_JinXia
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 33, y: 34}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 2
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 9
+    op: 0
+    sync: 0
+    action: 
+    character: ch_JinXia
+    alias: 
+    text: "\u516C\u5B50\u5343\u4E07\u5C0F\u5FC3\uFF0C\u82E5\u4F24\u4E86\u81EA\u5DF1\uFF0C\u5C06\u519B\u53C8\u8981\u602A\u7F6A\u4E86"
+    centered: 0
+    system: 0
+    pic: mya4zjatc8txz
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 10
+    op: 0
+    sync: 0
+    action: 
+    character: ch_Nezha
+    alias: 
+    text: "\u4E0D\u59A8\uFF01\u6211\u4E14\u6D17\u4E2A\u6FA1\uFF01"
+    centered: 0
+    system: 0
+    pic: mya5a8yg1zscr
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 11
+    op: 7
+    sync: 0
+    action: "\u663E\u793A"
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 21300000, guid: 67d262427ff65e347ac5bd7c68ce09b6, type: 3}
+    wholeImage: 0
+    stay: "\u505C\u51E0\u79D2\u540E\u6536\u8D77"
+    transition: "\u6DE1\u5165\u6DE1\u51FA"
+    seconds: 1
+    hold: 1
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 12
+    op: 1
+    sync: 1
+    action: 
+    character: 
+    alias: 
+    text: "\u54EA\u5412\u5750\u5728\u6C34\u4E0A\n\u624B\u4E2D\u6CD5\u5B9D\u5728\u6D77\u91CC\u6405\u52A8\n\u6405\u5F97\u6C5F\u6CB3\u6643\u52A8\uFF0C\u4E7E\u5764\u9707\u64BC"
+    centered: 1
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 1
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 13
+    op: 7
+    sync: 0
+    action: "\u663E\u793A"
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 21300000, guid: 67d262427ff65e347ac5bd7c68ce09b6, type: 3}
+    wholeImage: 0
+    stay: "\u505C\u51E0\u79D2\u540E\u6536\u8D77"
+    transition: "\u6DE1\u5165\u6DE1\u51FA"
+    seconds: 1
+    hold: 2
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 14
+    op: 5
+    sync: 1
+    action: "\u6D88\u5931"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 15
+    op: 5
+    sync: 1
+    action: "\u6D88\u5931"
+    character: ch_JinXia
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 16
+    op: 6
+    sync: 1
+    action: 
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: mya6s2rv45nxc
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: "\u6DE1\u5165\u6DE1\u51FA"
+    seconds: 1
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 17
+    op: 5
+    sync: 0
+    action: "\u51FA\u73B0"
+    character: mya73sroa6uij
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 52}
+    facing: "\u6B63\u9762"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 18
+    op: 0
+    sync: 0
+    action: 
+    character: mya73sroa6uij
+    alias: 
+    text: "\u600E\u56DE\u4E8B\uFF1F\uFF01\n\u7B97\u6765\u5730\u4E0D\u8BE5\u52A8......\u4E3A\u4F55\u5BAB\u6BBF\u6447\u6643\uFF1F"
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 19
+    op: 8
+    sync: 1
+    action: "\u9707\u52A8"
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 2
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 20
+    op: 0
+    sync: 0
+    action: 
+    character: mya73sroa6uij
+    alias: 
+    text: "\u674E\u826E\uFF01\u674E\u826E\u4F55\u5728\uFF01"
+    centered: 0
+    system: 0
+    pic: mya74439r0tfv
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 21
+    op: 5
+    sync: 0
+    action: "\u51FA\u73B0"
+    character: ch_YeCha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 16, y: 55}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 22
+    op: 5
+    sync: 0
+    action: "\u8DD1\u5230"
+    character: ch_YeCha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 40, y: 61}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 2
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 23
+    op: 0
+    sync: 0
+    action: 
+    character: ch_YeCha
+    alias: 
+    text: "\u672B\u5C06\u5728\uFF01"
+    centered: 0
+    system: 0
+    pic: mya92g5heq967
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 24
+    op: 0
+    sync: 0
+    action: 
+    character: mya73sroa6uij
+    alias: 
+    text: "\u901F\u53BB\u67E5\u63A2\u4F55\u7269\u4F5C\u602A\uFF0C\u9707\u5F97\u6211\u9F99\u5BAB\u5929\u7FFB\u5730\u8986\uFF01"
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 25
+    op: 0
+    sync: 0
+    action: 
+    character: ch_YeCha
+    alias: 
+    text: "\u9075\u547D\uFF01"
+    centered: 0
+    system: 0
+    pic: mya92g5heq967
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 26
+    op: 6
+    sync: 0
+    action: 
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: bgp
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: "\u6DE1\u5165\u6DE1\u51FA"
+    seconds: 2
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 27
+    op: 5
+    sync: 1
+    action: "\u6D88\u5931"
+    character: ch_YeCha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u5DE6"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 28
+    op: 5
+    sync: 1
+    action: "\u6D88\u5931"
+    character: mya73sroa6uij
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 29
+    op: 5
+    sync: 1
+    action: "\u51FA\u73B0"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 53, y: 31}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 30
+    op: 5
+    sync: 1
+    action: "\u51FA\u73B0"
+    character: ch_JinXia
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 66, y: 33}
+    facing: "\u5DE6"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 31
+    op: 0
+    sync: 0
+    action: 
+    character: ch_Nezha
+    alias: 
+    text: "\u91D1\u971E\uFF0C\u4F60\u53EF\u542C\u5230\u751A\u4E48\u58F0\u97F3\uFF1F"
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 32
+    op: 0
+    sync: 0
+    action: 
+    character: ch_JinXia
+    alias: 
+    text: "\u55EF\uFF1F\u58F0\u97F3......?"
+    centered: 0
+    system: 0
+    pic: mya4ziw6o1psi
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 33
+    op: 7
+    sync: 0
+    action: "\u663E\u793A"
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 21300000, guid: fa22e9adbed01204f87b5b26aa85b28a, type: 3}
+    wholeImage: 0
+    stay: "\u505C\u51E0\u79D2\u540E\u6536\u8D77"
+    transition: "\u6DE1\u5165\u6DE1\u51FA"
+    seconds: 1
+    hold: 1
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 34
+    op: 1
+    sync: 1
+    action: 
+    character: 
+    alias: 
+    text: "\u6C34\u5E95\u5FFD\u7136\u98DE\u51FA\u4E00\u7269\n\u9762\u5982\u84DD\u975B\uFF0C\u53D1\u4F3C\u6731\u7802\n\u54EA\u5412\u8D76\u5FD9\u6536\u4E86\u6CD5\u5B9D\uFF0C\u6B63\u8D77\u8EAB\u5F62"
+    centered: 1
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 35
+    op: 7
+    sync: 0
+    action: "\u663E\u793A"
+    character: 
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 21300000, guid: fa22e9adbed01204f87b5b26aa85b28a, type: 3}
+    wholeImage: 0
+    stay: "\u505C\u51E0\u79D2\u540E\u6536\u8D77"
+    transition: "\u6DE1\u5165\u6DE1\u51FA"
+    seconds: 1
+    hold: 2
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 36
+    op: 5
+    sync: 0
+    action: "\u8F6C\u5411"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u5DE6"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 1
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 37
+    op: 5
+    sync: 1
+    action: "\u8F6C\u5411"
+    character: ch_JinXia
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u5DE6"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 1
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 38
+    op: 5
+    sync: 0
+    action: "\u51FA\u73B0"
+    character: ch_YeCha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 40, y: 29}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 39
+    op: 0
+    sync: 0
+    action: 
+    character: ch_Nezha
+    alias: 
+    text: "\u4F60\u8FD9\u755C\u751F\uFF0C\u662F\u4E2A\u751A\u4E48\u4E1C\u897F\uFF1F"
+    centered: 0
+    system: 0
+    pic: mya5a922hmb24
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 40
+    op: 0
+    sync: 0
+    action: 
+    character: ch_YeCha
+    alias: 
+    text: "\u6211\u4E43\u9F99\u541B\u5EA7\u4E0B\u5DE1\u6D77\u591C\u53C9\uFF01\n\u4F60\u662F\u54EA\u5BB6\u7684\u6BDB\u5934\u5C0F\u5B50\uFF0C\u4E5F\u6562\u9A82\u6211\u755C\u751F\uFF1F\u770B\u67AA\uFF01"
+    centered: 0
+    system: 0
+    pic: mya92g1m6mokt
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 41
+    op: 5
+    sync: 0
+    action: "\u653B\u51FB"
+    character: ch_YeCha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u53F3"
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 1
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 42
+    op: 5
+    sync: 0
+    action: "\u5176\u4ED6\u52A8\u4F5C"
+    character: ch_Nezha
+    alias: 
+    text: 
+    centered: 0
+    system: 0
+    pic: 
+    slot: 
+    hidePortrait: 0
+    position: {x: 50, y: 80}
+    facing: "\u5DE6"
+    mood: 
+    move: 
+    note: "\u5411\u540E\u95EA\u5F00"
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 1
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 
+  - number: 43
+    op: 0
+    sync: 0
+    action: 
+    character: ch_Nezha
+    alias: 
+    text: "\u597D\u755C\u751F\uFF0C\u8FD8\u60F3\u4F24\u6211\uFF1F\n\u6211\u6765\u4F1A\u4F1A\u4F60\uFF01"
+    centered: 0
+    system: 0
+    pic: myab3gvyi3gm1
+    slot: 
+    hidePortrait: 0
+    position: {x: 0, y: 0}
+    facing: 
+    mood: 
+    move: 
+    note: 
+    background: 
+    image: {fileID: 0}
+    wholeImage: 0
+    stay: 
+    transition: 
+    seconds: 0
+    hold: 0
+    clip: {fileID: 0}
+    condition:
+      flag: 
+      compare: =
+      value: 
+    choices: []
+    target: -1
+    elseTarget: -1
+    scene: 

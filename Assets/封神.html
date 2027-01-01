@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>龙宫棋战</title>
+<meta name="claude:search" content="一个像素风九宫格战棋小游戏：哪吒、金霞、家丁对战虾兵、蟹将、夜叉，双方各5个棋子。每回合移动或攻击一个棋子，各棋子攻击范围不同，消耗SP。类似简化版战棋、自走棋。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#efe8d8;--fg:#2a2233;--panel:#fbf6e8;--cp:#bcd6e6;--ce:#e8bdb4;--ln:#0000002e;--mut:#6b6275;--btn:#2a2233;--btnf:#fbf6e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15101d;--fg:#efe6d4;--panel:#221a2e;--cp:#27425a;--ce:#5a2f33;--ln:#ffffff2e;--mut:#a79db5;--btn:#efe6d4;--btnf:#15101d}}
+:root[data-theme=dark]{--bg:#15101d;--fg:#efe6d4;--panel:#221a2e;--cp:#27425a;--ce:#5a2f33;--ln:#ffffff2e;--mut:#a79db5;--btn:#efe6d4;--btnf:#15101d}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+body{max-width:520px;margin:0 auto;padding:10px 12px 28px}
+.hd{font-size:17px;font-weight:700;margin-bottom:4px}
+.sp{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px;letter-spacing:.5px}
+.board{display:grid;grid-template-columns:repeat(3,1fr) 12px repeat(3,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+.c{aspect-ratio:1;position:relative;border-radius:5px;background:var(--cp);border:2px solid var(--ln)}
+.c.e{background:var(--ce)}
+.c.a{background-image:linear-gradient(#0000000d,#0000000d)}
+.c.mv{outline:2px dashed #3b8ed8;outline-offset:-4px}
+.c.rc{background-image:repeating-linear-gradient(45deg,#e5393566 0 6px,#e5393526 6px 12px);border-color:#e53935}
+.c.pmv{outline:3px solid #3fae5a;outline-offset:-3px}
+.pv{position:absolute;inset:0;margin:auto;width:94%;opacity:.55;image-rendering:pixelated;pointer-events:none;z-index:2}
+.pd{margin-bottom:8px;border:2px solid #3fae5a}
+.board{position:relative}
+.fy{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.fb{flex:1;height:10px;border-radius:5px;background:var(--ln);overflow:hidden}
+.fb i{display:block;height:100%;background:linear-gradient(90deg,#ff9d2e,#e8412f)}
+.fy.full .fb i{animation:gl .7s infinite alternate}
+.fy.e .fb i{background:linear-gradient(90deg,#8a5cd6,#e8412f)}
+.board.v{grid-template-columns:repeat(3,1fr);max-width:52%;margin:0 auto}
+.sm{padding:4px 12px}
+@keyframes gl{to{filter:brightness(1.6)}}
+.wk,.ch{display:inline-block;width:13px;height:13px;border-radius:50%;color:#fff;font-size:9px;line-height:13px;text-align:center;font-weight:700;vertical-align:middle}
+.wk{position:absolute;left:3px;top:12px;pointer-events:none}
+.fl.w{color:#ff8a00;font-size:24px}
+.u.wkh.rng,.u.wkh.tg{box-shadow:inset 0 0 0 3px #ffd34d,inset 0 0 0 5px #e53935}
+.fx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;background:#e8412fb0;text-shadow:0 2px 0 #000;border-radius:6px;animation:fx 1.2s forwards;pointer-events:none;z-index:9}
+@keyframes fx{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.05)}80%{opacity:1}100%{opacity:0}}
+.u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:4px;cursor:grab}
+.u img{width:94%;image-rendering:pixelated;pointer-events:none}
+.u.sel{background:#ffd34d66}
+.u.rng{box-shadow:inset 0 0 0 2px #f0a020}
+.u.tg{box-shadow:inset 0 0 0 3px #e53935;animation:pl .8s infinite alternate}
+@keyframes pl{to{background:#e5393555}}
+.hpn{position:absolute;top:0;right:3px;font-size:10px;font-weight:800;color:var(--fg)}
+.st{position:absolute;top:0;left:3px;font-size:9px;font-weight:800;color:var(--mut)}
+.mp{position:absolute;left:3px;right:3px;bottom:8px;height:4px;background:#0007;border-radius:2px;overflow:hidden}
+.mp i{display:block;height:100%;background:#4aa8ff}
+.hp{position:absolute;left:3px;right:3px;bottom:2px;height:5px;background:#0007;border-radius:3px;overflow:hidden}
+.hp i{display:block;height:100%;background:#5ec26a}.hp i.e{background:#e8604f}
+.hit img{animation:hit .4s}
+@keyframes hit{25%{transform:translateX(-5px);filter:brightness(2.4)}75%{transform:translateX(5px);filter:brightness(2.4)}}
+.fl{position:absolute;top:8%;left:50%;font-weight:800;font-size:20px;color:#e53935;text-shadow:0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff;animation:fl .9s forwards;pointer-events:none;z-index:5}
+@keyframes fl{from{transform:translate(-50%,0)}to{transform:translate(-50%,-30px);opacity:0}}
+.ghost{position:fixed;width:60px;image-rendering:pixelated;pointer-events:none;z-index:99;opacity:.85;transform:translate(-50%,-65%)}
+.log{margin:8px 0;min-height:42px;font-size:13px;color:var(--mut)}
+.pn{background:var(--panel);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.pn small{display:block;color:var(--mut);margin:2px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;padding:9px 12px;border-radius:8px;border:2px solid var(--btn);background:var(--btn);color:var(--btnf);cursor:pointer}
+button.o{background:transparent;color:var(--fg)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #3b8ed8;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.u.tg,.hit img,.fl{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SPR={
+nz:{s:[[2,1,3,3,'#2b2233'],[4,2,4,2,'#2b2233'],[3,4,2,1,'#e23b3b'],[4,4,4,4,'#ffd2a8'],[5,5,1,2,'#2b2233'],[4,7,1,1,'#ff9c8a'],[4,8,4,1,'#ffd34d'],[4,9,4,4,'#e8412f'],[2,9,2,3,'#e8412f'],[2,12,2,1,'#ffd2a8'],[4,11,4,1,'#ffd34d'],[4,13,3,2,'#f6c945'],[3,15,4,1,'#ff7a2e']],
+ a:[[14,2,1,13,'#8a5a2b'],[14,0,1,2,'#ffe9a0'],[13,1,1,1,'#ff7a2e'],[15,1,1,1,'#ff7a2e'],[12,11,3,1,'#ffd2a8']]},
+he:{s:[[6,0,2,2,'#e53935'],[4,2,4,3,'#f4f6fa'],[5,4,3,3,'#ffd9b8'],[6,5,1,1,'#2b2233'],[4,7,4,5,'#f4f6fa'],[4,10,4,2,'#cfd8ea'],[4,8,4,1,'#3fb8af'],[1,6,3,5,'#e9eef7'],[2,7,1,3,'#b8c4dc'],[1,10,2,2,'#2b2233'],[5,12,2,3,'#3a3550'],[5,15,2,1,'#d9812b']],
+ a:[[7,6,2,1,'#ffb300']]},
+jd:{s:[[6,1,2,1,'#8a6a45'],[4,2,4,2,'#8a6a45'],[4,4,4,3,'#f0c89a'],[5,5,1,1,'#2b2233'],[4,7,4,5,'#c9b38a'],[6,7,2,1,'#a9916a'],[4,10,4,1,'#6b4a2b'],[2,8,2,3,'#c9b38a'],[2,11,2,1,'#f0c89a'],[4,12,3,3,'#5a6b8a'],[4,15,3,1,'#4a3220']],
+ a:[[14,3,1,12,'#8a5a2b'],[14,2,1,1,'#b88a4a'],[12,10,3,1,'#f0c89a']]},
+xb:{s:[[3,0,1,3,'#ff8a5c'],[4,3,1,1,'#ff8a5c'],[4,3,4,1,'#ffd34d'],[4,4,4,3,'#ff6b3d'],[5,4,2,2,'#ffffff'],[6,5,1,1,'#1b1224'],[6,6,2,1,'#c2441f'],[4,7,4,5,'#ff6b3d'],[4,8,4,1,'#c2441f'],[4,10,4,1,'#c2441f'],[6,7,2,1,'#ffd34d'],[2,8,2,3,'#ff8a5c'],[4,12,4,2,'#e0552a'],[4,14,1,2,'#c2441f'],[6,14,1,2,'#c2441f']],
+ a:[[1,2,1,13,'#8a5a2b'],[1,0,1,3,'#e8eef7']]},
+xj:{s:[[6,1,1,2,'#b03030'],[5,0,2,2,'#ffffff'],[6,1,1,1,'#1b1224'],[2,5,6,5,'#d63c3c'],[4,5,4,1,'#ff7a6e'],[2,9,6,1,'#9c2424'],[5,6,3,3,'#e5b73b'],[0,2,3,3,'#ff5a4a'],[1,2,1,1,'#1b1224'],[1,5,2,2,'#d63c3c'],[2,10,1,4,'#9c2424'],[4,10,1,5,'#9c2424'],[6,10,1,3,'#9c2424']],
+ a:[[7,8,2,1,'#1b1224']]},
+yc:{s:[[5,0,1,2,'#f1e6c8'],[4,1,4,3,'#c0392b'],[3,2,1,2,'#c0392b'],[5,3,3,4,'#5fae5a'],[5,3,3,1,'#2d6a3a'],[6,4,1,1,'#ffec6b'],[6,6,2,1,'#1b1224'],[6,6,1,1,'#ffffff'],[4,7,4,4,'#4e9a4f'],[5,8,2,1,'#3a7d3f'],[2,7,2,3,'#4e9a4f'],[2,7,2,1,'#5a3a7a'],[2,10,2,1,'#4e9a4f'],[4,11,4,2,'#7b2d8e'],[4,11,4,1,'#ffd34d'],[4,13,3,2,'#4e9a4f'],[4,15,3,1,'#3a2a2a']],
+ a:[[0,1,3,4,'#9aa0aa'],[1,0,1,1,'#dfe3ea'],[0,2,1,1,'#dfe3ea'],[1,5,1,7,'#7a5230']]}
+};
+function mk(d){
+ const N=18,px=Array.from({length:N},()=>Array(N).fill(null));
+ const put=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)px[y+j+1][x+i+1]=c};
+ d.s.forEach(([x,y,w,h,c])=>{put(x,y,w,h,c);put(16-x-w,y,w,h,c)});
+ d.a.forEach(r=>put(...r));
+ const o=px.map(r=>r.slice()),f=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&px[y][x];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!px[y][x]&&(f(x+1,y)||f(x-1,y)||f(x,y+1)||f(x,y-1)))o[y][x]='#1b1224';
+ const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
+ o.forEach((r,y)=>r.forEach((c,x)=>{if(c){g.fillStyle=c;g.fillRect(x,y,1,1)}}));
+ return cv.toDataURL();
+}
+const IMG={};for(const k in SPR)IMG[k]=mk(SPR[k]);
+IMG.nz='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADxUlEQVR4nK2Wf2hbVRTHP9n6Y266LElN2xi021r2h5StnahN1TJGkAqjSNmPdii4P+oELYgUhw6RMmUQ/8r+UPvPUMQJQ0gZuD9K/xjSbqhZuzUgZbU1ZXtZHm2zrBq7xfT6x5qX9/p+tvULD84759xzvvfce8+9LixQ7fcL9X9all1W/usZV2YV5OlAYLVa2JFY6zhTAkU07NoHwK3pcQB219ULgL9y9zV+j2/djlq/epwZTGdjNJNiUKPAVrZZSTJdBkNle6BWRBvqAOjO/mPG0RG+dz8GQO+tP7kspXT5NtkFmJWkdSevktO2PqZL0B6oFQDX/y1gsKkcYVaSaC7bDGA4e0sCRZjsascE7E5NGUBbU5XweCsVZWbhAVfG5hyd+Y2irK2pSnzU5aeltUZRXh25CyCujM250rLsemlvvbhwtndNgbtORfl13L5xbfJ4K2lpreGJ+jc5cTbHoXdvKsbOcEjT0cqbj7IzfNo02M7wacqbj9qSa/T6RKPXJ0DViF7v/pjY8B1XZzgkDhzs5cDBlZmAQiLoa7ANHvQ1MDN0Rqd/ufpRe76XL9Cxw1dUC00n7AyHDEtdyObIxacNA6tRtOfi0xSyOSUpQF+wtJF/yeQUWUPgx6FR15HlpPi2f4+iO//pFo59sMhcRQ4mEpqEv126DsBzh5q1TCrgRAEIGp+e5z1bidyWmFiYd+nugtTNPBffzmh08+k0x/sGAHgYDFJbmSd6skOT+K0PBzSzXI3IbUlT/rZtO7jnLQjbywigp/opRV7oPk77yHmWYjGNz5ctfi63voH3m+8MY6jJFckYVsApIu4Q53qmAHhvoJ6+7Kil/2ezEhUrjf/ndOl4agi0NVUJeabAjezfmsF73dt0AR8l9Ktke6gTKwQyCw+4OnKXd151awyfX5CRZwTbyzcbEoi4Q/RFRkuyQxI6AistV6w2FFvxC09qn1eJxCTtaGddlBOJSV5R+R7+2qPIlz6RYdiAgDqZEe7n9UtiBbXvjWMleXJxydB/XZtwTFo0NmhXkS9i/YrcdSrK70P6ZbIlsGf/Fs70B1WaKQbfN/Y91zMFPSXfpaUBRS4sJw3HOLpy/TV1ovaZ/U5cFaSScULP5pX/2PCd9b2KNwKzpGrYvgmtkErGSSXjGwmxtgrs6zisyOODFx3brOBoD3h8AeH27dbps/N/AGBmy8xL/9+zrjMcEg/jPyif+rVkZbOD4yUoLCdNj5WVzQ6OSvTai40ierJDp+/9ahAAM9tP1yZs4zuqwEogXVlVCaxslvgP1AGdm8r1f/kAAAAASUVORK5CYII=';IMG.he='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD/ElEQVR4nK2XbUxbVRjHfxcBg7GkwlJiq3Nsw0jWsUFcBtqxRtlI3IshMSAmGFFxIriMadyMJgtGv4Fis0WJyRazhe3DYtNsxFTUsAULxmUIlHVRma6jLkNempalypIdP5Re7u3rbbN/cpNznv9zzvM/z3nOufdKAGW7LQKg7ot3iYa9tYvx80NSDJEAFfoCAXDZP69pTHbZbouIFziCZU5oEVGhLxBNOn2kK7SIyFYGf2FVuYo8Ozsqt58ofUbk6/LkfiAYUvmumR+nx2Tg23/+TRVTBSlZBuytXSxN5bKjthOAjeZHZW7CfUPlG48bcB6RbVc9P8bNhgThGlCKsLd2YZj18slbZgBOXX4/jTXFx4DzSFwR2UCkyETEOH5+SKqpXC0AOs++DPhYt9aUVsCpaz4A1bjVjz0lvNddKhHZyqBK4vsRr/TbzUeEeVNacROKWVvyRqSrEpGlZYJ0V68c47AfSuqnSUAE3U0+upt8afHfFfr5dPqjhGOyEzIphGjFzjk95k37E/KaMjB1LbyynIoGrPtGEvpZ942QU9FAd5NPLkIA95gtMwHe6y7JPWYjLxSe4OktHSnFRnzaLTYWb3Sw5fHk/nG3oGzXLqEyLC0AMNhbmXSyaP5wYzE1z66kv/GwjYTHUBm87tgxle2XF/fgnXAnDR6N3p8KOXHiK/hzUGWvLn9YXBy9KYuIETDtcnGyervK5g8GeMc+xn8jw/SYDBzMvQ/bm8+rfNoPfUmPycAB3wz3V1bJ9sViq9x+bYcNKAYQDxmLcfS7JE2nYFu1JbyaZZwCnty8VeVzyRPOUN9yv7m5Je5cVfX7cdSH26+AiCnCbdUWLv36s+q5V+i9EGvL6B7IFPXWb3iurgWDcQ4gdgvKdtaIzZ0f8Ln3LwBO7m0AYE1JKZNX/arJvj7jVPWj+eDiHXkbZrzQ/tLKFjr6XYmLUAldxwWCn20n6/YVcv84mHKFSmTdvoLjB68EUFW+RyTyi3k/m9cZxN6tRrl/ZmgBfzCAXpcfM/j0xxsAaPxwMobzBwPMLyzIApQZONrXwvDoOQk0XMUP5IRSuaTE8Og56Whf/FORcRFafUX0Ns+G2xQxaLpF00V1mdvb2sR4f78UEQEtYqWtUcB0wXp0773NnSj7QAailYEjSOt7QAuOO4c57hzW7B+TAffUjOr7kIL1aQVXtoMzC+kLUIgAID+3SIQ8k7QdeD1uICVera2SuZBnkruLwZQCUv655JduFLm1Ky+evNINSf1DnpUjueR0EPBMJI2h6f8tWkRk8qwHdQDcXQwSj08VXLOAwiKjWGUqUdlmfb8zd+tvSQufDPf8FKQLzb/dhUVG1X0evbpUfCL8D4DlinsyEesEAAAAAElFTkSuQmCC';
+
+const T={
+ nz:{n:'哪吒',ms:120,rg:25,hp:150,atk:28,el:'炎',wk:'水',ig:20,kg:25,rc:40,ult:{n:'三昧真火',d:45,el:'炎'},d:'火尖枪：只能攻击同一行、距离2格以内的敌人',r:(a,t)=>a.y==t.y&&Math.abs(a.x-t.x)<=2},
+ he:{n:'金霞',ms:120,rg:25,hp:120,atk:12,el:'风',wk:'地',ig:20,kg:25,rc:35,ult:{n:'万羽风暴',d:24,el:'风'},d:'仙鹤啄：只能攻击与自己对称的列（以两个棋盘的中线镜像）的敌人，该列三行都能打',r:(a,t)=>t.x==5-a.x},
+ jd:{n:'家丁',s1:1,ms:100,rg:15,hp:100,atk:7,wk:'光',ig:6,kg:12,rc:15,ult:{n:'众志成城',d:15},d:'短棍：只能攻击距离1格（紧邻）的敌人',r:(a,t)=>Math.abs(a.x-t.x)+Math.abs(a.y-t.y)<=1},
+ xb:{n:'虾兵',s1:1,ms:100,rg:15,hp:80,atk:11,wk:'炎',kg:12,ig:6,rc:15,ult:{n:'潮涌',d:18},d:'虾枪：只能攻击前方2列×1行（自己所在行、前方紧邻的两列）的敌人',r:(a,t)=>a.y==t.y&&a.x-t.x>=1&&a.x-t.x<=2},
+ xj:{n:'蟹将',s1:1,ms:100,rg:15,hp:96,atk:13,wk:'风',kg:14,ig:8,rc:22,ult:{n:'蟹钳风暴',d:20},d:'钳击：只能攻击正前方紧邻的一整列（三行）的敌人',r:(a,t)=>t.x==a.x-1},
+ yc:{n:'夜叉',ms:120,rg:25,hp:150,atk:24,wk:'炎',kg:25,ig:20,rc:40,ult:{n:'夜叉索命',d:30},d:'夜袭：只能攻击前方3列×2行的区域（从自己所在行起往下取2行，在最下行时取最下两行）',r:(a,t)=>{const d=a.x-t.x,s=Math.min(a.y,1);return d>=1&&d<=3&&t.y>=s&&t.y<=s+1}}
+};
+const MV=0,ONE=20,ALL=40,HC=30,HH=30,HS=20,MAXF=100,FW=10,LC=40,GF=.5;
+function cv(o){const p=o.x<3;switch(LAY){case'R':return p?{x:2-o.x,y:o.y}:{x:8-o.x,y:o.y};case'U':return p?{x:o.y,y:o.x}:{x:o.y+3,y:o.x-3};case'D':return p?{x:2-o.y,y:o.x}:{x:5-o.y,y:o.x-3}}return{x:o.x,y:o.y}}
+for(const k in T){const f=T[k].r;T[k].r=(a,t)=>f(cv(a),cv(t))}
+const EL={地:'#a9772e',水:'#2f7fd1',炎:'#e0452f',风:'#2aa89e',光:'#d9a81c',暗:'#7a4bb5',神:'#8f86c9'};
+const chip=e=>`<span class="ch" style="background:${EL[e]}">${e}</span>`;
+const dmgTo=(a,t,d)=>T[a.k].el&&T[a.k].el==T[t.k].wk?Math.ceil(d*1.5):d;
+const atkOf=u=>u.atk+(u.k=='nz'&&[0,1,2].every(y=>y==u.y||at(u.x,y))?10:0);
+const healT=u=>U.filter(t=>t.side==u.side&&(t.x==u.x||t.y==u.y));
+let U,sp,turn,sel,mode,busy,over,n,logT,nid,prep,pm,fury,fe,LAY,ly;
+const $=id=>document.getElementById(id);
+const get=id=>U.find(u=>u.id==id);
+const at=(x,y)=>U.find(u=>u.x==x&&u.y==y);
+const targets=u=>U.filter(t=>t.side!=u.side&&T[u.k].r(u,t));
+const pips=v=>'◆'.repeat(v)+'◇'.repeat(9-v);
+const cell=(x,y)=>document.querySelector(`.c[data-x="${x}"][data-y="${y}"]`);
+function reset(){
+ nid=0;U=[];
+ [['nz',2,1],['he',1,0],['jd',2,0],['jd',2,2],['jd',1,1]].forEach(([k,x,y])=>U.push({id:nid++,k,side:'p',x,y,hp:T[k].hp,m:T[k].hp,atk:T[k].atk}));
+ [['xb',3,0],['xb',3,2],['xj',3,1],['xj',4,2],['yc',4,0]].forEach(([k,x,y])=>U.push({id:nid++,k,side:'e',x,y,hp:T[k].hp,m:T[k].hp,atk:T[k].atk}));
+ U.forEach(u=>u.sp=T[u.k].ms);sp={p:0,e:0};fury=0;fe=0;LAY='L';ly=false;prep=true;pm=null;turn='p';sel=null;mode=null;busy=false;over=null;n=1;
+ logT='战前准备：点击任意棋子查看状态与攻击范围，选中己方棋子后点「移动」可免费调整站位。准备好后点「开始战斗」。每个棋子每回合可各移动一次、攻击一次，全部行动完后点「结束回合」。每个棋子有自己的SP蓝条。棋子左上角的彩色圆点是属性弱点：哪吒（炎）和金霞（风）命中弱点伤害×1.5并积攒斗气；斗气满100可选中角色发动必杀。';
+ render();
+}
+function render(){
+ const s0=get(sel),s=s0&&pm&&pm.id==s0.id?{...s0,x:pm.x,y:pm.y}:s0,rg=s?targets(s).map(t=>t.id):[];
+ const V=LAY=='U'||LAY=='D';
+ let b='';
+ for(let sr=0;sr<(V?6:3);sr++)for(let sc=0;sc<(V?3:6);sc++){
+  if(V?sr==3&&sc==0:sc==3)b+=V?'<i style="grid-column:1/-1;height:10px"></i>':'<i></i>';
+  const[x,y]=LAY=='L'?[sc,sr]:LAY=='R'?[sc<3?sc+3:sc-3,sr]:LAY=='U'?(sr<3?[sc,sr]:[sc+3,sr-3]):(sr<3?[sc+3,sr]:[sc,sr-3]);
+  const u=at(x,y),pl=x<3,rc=s&&(s.side=='p')==!pl&&T[s.k].r(s,{x,y});
+  const mv=s&&s.side=='p'&&turn=='p'&&!busy&&!over&&mode=='move'&&pl&&(prep||s.sp>=MV&&!s.mv)&&!(s.x==x&&s.y==y);
+  b+=`<div class="c ${pl?'p':'e'}${(x+y)%2?' a':''}${mv?' mv':''}${rc?' rc':''}${pm&&pm.x==x&&pm.y==y?' pmv':''}" data-x="${x}" data-y="${y}">`;
+  if(u)b+=`<div class="u${s&&s.id==u.id?' sel':''}${rg.includes(u.id)?(mode=='one'?' tg':' rng'):''}${rg.includes(u.id)&&T[s.k].el&&T[s.k].el==T[u.k].wk?' wkh':''}"><img src="${IMG[u.k]}" alt="${T[u.k].n}"><span class="hpn">${u.hp}</span><span class="st">${u.mv?'移':''}${u.at?'攻':''}${u.rb?'燃':''}${u.k=='nz'&&atkOf(u)>u.atk?'↑':''}</span><span class="wk" style="background:${EL[T[u.k].wk]}">${T[u.k].wk}</span><div class="hp"><i class="${u.side}" style="width:${u.hp/u.m*100}%"></i></div><div class="mp"><i style="width:${u.sp/T[u.k].ms*100}%"></i></div></div>`;
+  if(pm&&pm.x==x&&pm.y==y&&get(pm.id))b+=`<img class="pv" src="${IMG[get(pm.id).k]}">`;
+  b+='</div>';
+ }
+ const st=over?(over=='win'?'胜利':'战败'):prep?'战前准备':turn=='p'?'你的回合':'敌方行动中…';
+ const LN={L:'左',R:'右',U:'上',D:'下'},can=turn=='p'&&!busy&&!over&&!pm&&(prep||(!ly&&fury>=LC)),layH=`<div class="row" style="align-items:center;margin-bottom:8px;gap:6px"><span style="font-size:12px;color:var(--mut)">军师·移阵（${prep?'免费':LC+'斗气，每回合1次'}）：我方棋盘移到敌方的</span>${['L','R','U','D'].map(k=>`<button class="o sm" onclick="lay('${k}')" ${LAY==k||!can?'disabled':''}>${LN[k]}</button>`).join('')}</div>`;
+ const pu=pm&&get(pm.id),pend=pu?`<div class="pn pd"><b>确认移动？</b> ${T[pu.k].n}移到己方第${pm.x+1}列第${pm.y+1}行，不消耗SP<small>可点击棋子查看状态与攻击范围；选中该棋子时，红色斜纹为新位置的攻击范围。</small><div class="row"><button onclick="okMove()">确认移动</button><button class="o" onclick="noMove()">取消</button></div></div>`:'';
+ let pn='';
+ if(over){
+  pn=`<b>${over=='win'?'敌军全灭，凯旋！':'我方全军覆没…'}</b><div class="row" style="margin-top:8px"><button onclick="reset()">再来一局</button></div>`;
+ }else if(!s){
+  pn='<small style="margin:0">未选中棋子。点击任意棋子查看血量与攻击范围，橙框为其当前可攻击的目标。</small>';
+ }else{
+  const mine=s.side=='p'&&turn=='p'&&!busy,tn=targets(s).length;
+  pn=`<b>${T[s.k].n}</b>（${s.side=='p'?'我方':'敌方'}） 生命 ${s.hp}/${s.m} · 攻击 ${atkOf(s)} · SP ${s.sp}/${T[s.k].ms}（每回合+${T[s.k].rg}）<small>${T[s.k].d}。${s.k=='nz'?`<br>被动「同列满编」：所在列三个格子都站满时，攻击力+10（${atkOf(s)>s.atk?'已触发':'未触发'}）。<br>`:s.k=='he'?`<br>主动「仙鹤回春」${HC}SP：为同行、同列的我方所有棋子（含自己）回复${HH}生命和${HS}SP，占用攻击行动。<br>`:''}${T[s.k].ult&&s.side=='p'?`必杀「${T[s.k].ult.n}」：对全体敌人造成${T[s.k].ult.d}点${T[s.k].ult.el||''}伤害${s.k=='he'?'，并为我方全员回复30生命、20SP':s.k=='jd'?'，并为我方全员回复25SP':''}（斗气满时可用）。<br>`:''}属性：${T[s.k].el?'攻击'+chip(T[s.k].el):'无属性攻击'} · 弱点${chip(T[s.k].wk)}。红色斜纹格为当前位置的攻击范围，金框为可命中弱点的目标。范围内目标：${tn}</small>`;
+  if(mine)pn+=`<div class="row"><button class="o" onclick="mvBtn()" ${!prep&&(s.mv||s.sp<MV)?'disabled':''}>${mode=='move'?'取消移动':'移动（免费）'}</button>${prep?'':`<button onclick="one()" ${s.sp<ONE||!tn||s.at||pm?'disabled':''}>单体攻击 ${ONE}SP</button>`}${T[s.k].s1||prep?'':`<button onclick="allAtk()" ${s.sp<ALL||!tn||s.at||pm?'disabled':''}>群攻 ${ALL}SP</button>`}${s.k=='he'&&!prep?`<button onclick="heal()" ${s.sp<HC||s.at||pm?'disabled':''}>仙鹤回春 ${HC}SP</button>`:''}${!prep&&(s.mv||s.at)&&!s.rb?`<button onclick="rebirth()" ${fury<T[s.k].rc||pm?'disabled':''}>斗气再燃 -${T[s.k].rc}</button>`:''}${!prep&&fury>=MAXF&&T[s.k].ult?`<button onclick="ult()" ${pm?'disabled':''}>必杀·${T[s.k].ult.n}</button>`:''}</div><small style="margin:8px 0 0">${prep?'':s.at?'本回合已攻击。':mode=='one'?'请点击红框内的敌人。':T[s.k].s1?'只能单体攻击。':`群攻对范围内所有敌人造成 ${Math.max(1,Math.round(atkOf(s)*GF))} 点伤害。`}${prep?' 点「移动」后可拖动棋子或点击格子调整站位（免费）。':mode=='move'?' 移动模式：拖动该棋子到己方格子，或点击空格。':s.mv?' 本回合已移动。':''}</small>`;
+ }
+ $('app').innerHTML=`<div class="hd">第${n}回合 · ${st}</div><div class="fy${fury>=MAXF?' full':''}"><b>斗气</b><div class="fb"><i style="width:${fury/MAXF*100}%"></i></div><span>${fury}/${MAXF}${fury>=MAXF?' 已满！选中角色发动必杀':''}</span></div><div class="fy e${fe>=MAXF?' full':''}"><b>敌斗气</b><div class="fb"><i style="width:${fe/MAXF*100}%"></i></div><span>${fe}/${MAXF}</span></div>${layH}<div class="sp"><span>我方</span><span>敌方 · 棋子下方蓝条为SP</span></div><div class="board${V?' v':''}">${b}</div><div class="log">${logT}</div>${pend}<div class="pn">${pn}</div>${prep&&!over?'<div class="row" style="margin-top:10px"><button onclick="startBattle()" style="width:100%">开始战斗</button></div>':turn=='p'&&!busy&&!over&&!pm?'<div class="row" style="margin-top:10px"><button onclick="wait()" style="width:100%">结束回合</button></div>':''}`;
+}
+function msg(t){logT=t;render()}
+function tap(x,y){
+ if(over||busy||turn!='p')return;
+ const u=at(x,y),s=get(sel);
+ if(mode=='one'){
+  if(u&&u.side=='e'&&s&&T[s.k].r(s,u)){attack(s,[u],atkOf(s),ONE);return}
+  mode=null;
+ }
+ if(u){sel=sel==u.id?null:u.id;if(mode=='move')mode=null}
+ else if(s&&s.side=='p'&&x<=2&&mode=='move'){askMove(s,x,y);return}
+ render();
+}
+function one(){const s=get(sel);if(!s||s.at||s.sp<ONE)return;mode='one';msg('选择攻击目标。')}
+function allAtk(){const s=get(sel);if(!s||s.at||T[s.k].s1||s.sp<ALL)return;const ts=targets(s);if(ts.length)attack(s,ts,Math.max(1,Math.round(atkOf(s)*GF)),ALL)}
+function wait(){let g=0;U.forEach(u=>{if(u.side=='p'&&!(u.mv||u.at||u.rb))g+=T[u.k].ig});fury=Math.min(MAXF,fury+g);logT='你结束了回合'+(g?`，未行动的棋子积攒了${g}点斗气。`:'。');sel=null;mode=null;endTurn('p')}
+function heal(){
+ const s=get(sel);if(!s||s.at||s.sp<HC||pm||prep||busy||turn!='p')return;
+ const ts=healT(s);s.sp-=HC;s.at=true;
+ ts.forEach(t=>{t.hp=Math.min(t.m,t.hp+HH);t.sp=Math.min(T[t.k].ms,t.sp+HS)});
+ logT=`你的金霞施展仙鹤回春，${ts.map(t=>T[t.k].n).join('、')}回复了生命与SP。`;
+ mode=null;busy=true;render();
+ ts.forEach(t=>{const c=cell(t.x,t.y);if(c)c.insertAdjacentHTML('beforeend',`<span class="fl" style="color:#2e9e4f">+${HH}</span>`)});
+ setTimeout(()=>{busy=false;render()},800);
+}
+function rebirth(){
+ const s=get(sel);if(!s||s.side!='p'||!(s.mv||s.at)||s.rb||fury<T[s.k].rc||pm||prep||busy||turn!='p')return;
+ fury-=T[s.k].rc;s.mv=s.at=false;s.rb=true;mode=null;
+ logT=`${T[s.k].n}斗气再燃！本回合可以再移动并攻击一次。`;render();
+}
+function ult(){
+ const s=get(sel);if(!s||s.side!='p'||fury<MAXF||!T[s.k].ult||pm||prep||busy||turn!='p'||over)return;
+ const k=T[s.k].ult,ts=U.filter(t=>t.side=='e');busy=true;mode=null;
+ let w=0;ts.forEach(t=>{const x=k.el&&k.el==T[t.k].wk;t.dd=x?Math.ceil(k.d*1.5):k.d;t.w=x;if(x)w++;t.hp-=t.dd});
+ const dead=ts.filter(t=>t.hp<=0);
+ if(s.k=='he')U.forEach(u=>{if(u.side=='p'){u.hp=Math.min(u.m,u.hp+30);u.sp=Math.min(T[u.k].ms,u.sp+20)}});
+ if(s.k=='jd')U.forEach(u=>{if(u.side=='p')u.sp=Math.min(T[u.k].ms,u.sp+25)});
+ fury=Math.min(MAXF,w*FW+dead.reduce((a,t)=>a+T[t.k].kg,0));
+ U=U.filter(t=>t.hp>0);
+ logT=`必杀！${T[s.k].n}发动「${k.n}」，全体敌人受到伤害${w?'（命中弱点！）':''}${dead.length?'，'+dead.map(t=>T[t.k].n).join('、')+'倒下了！':'。'}`;
+ render();
+ document.querySelector('.board').insertAdjacentHTML('beforeend',`<div class="fx">必杀·${k.n}</div>`);
+ ts.forEach(t=>{const c=cell(t.x,t.y);if(!c)return;c.insertAdjacentHTML('beforeend',`<span class="fl${t.w?' w':''}">-${t.dd}${t.w?'!':''}</span>`);const e=c.querySelector('.u');if(e)e.classList.add('hit')});
+ setTimeout(()=>{if(!U.some(u=>u.side=='e'))over='win';if(!over)busy=false;render()},1300);
+}
+function lay(k){
+ if(k==LAY||over||busy||turn!='p'||pm)return;
+ if(!prep){if(ly||fury<LC)return;fury-=LC;ly=true}
+ LAY=k;mode=null;
+ logT=`军师移阵！我方棋盘移到了敌方棋盘的${{L:'左',R:'右',U:'上',D:'下'}[k]}侧，各棋子的攻击范围按新的相对位置重新计算。`;
+ render();
+}
+function mvBtn(){const s=get(sel);if(!s||s.side!='p')return;mode=mode=='move'?null:'move';render()}
+function askMove(u,x,y){
+ if(u.x==x&&u.y==y){pm=null;render();return}
+ if(prep){const o=at(x,y);if(o){o.x=u.x;o.y=u.y}u.x=x;u.y=y;sel=u.id;mode=null;logT='已调整站位。';render();return}
+ if(u.mv){pm=null;msg('该棋子本回合已移动过。');return}
+ if(u.sp<MV){pm=null;msg('SP不足，无法移动。');return}
+ pm={id:u.id,x,y};sel=u.id;mode='move';render();
+}
+function okMove(){const u=pm&&get(pm.id);if(!u)return;const p=pm;pm=null;doMove(u,p.x,p.y)}
+function noMove(){pm=null;mode=null;logT='已取消移动。';render()}
+function startBattle(){prep=false;pm=null;sel=null;mode=null;logT='战斗开始！你先手。';render()}
+function doMove(u,x,y){
+ if(u.x==x&&u.y==y){render();return}
+ if(u.mv){msg('该棋子本回合已移动过。');return}
+ if(u.side=='p'&&u.sp<MV){msg('SP不足，无法移动。');return}
+ const o=at(x,y);
+ if(o){o.x=u.x;o.y=u.y}
+ u.x=x;u.y=y;u.mv=true;u.sp-=MV;
+ logT=(u.side=='p'?'你':'敌方')+`移动了${T[u.k].n}${o?`，与${T[o.k].n}交换了位置`:''}。`;
+ if(u.side=='p'){sel=u.id;mode=null;render()}else{sel=null;render();setTimeout(enemyStep,800)}
+}
+function attack(a,ts,dmg,cost){
+ a.sp-=cost;a.at=true;
+ let wn=0;ts.forEach(t=>{t.dd=dmgTo(a,t,dmg);t.w=t.dd>dmg;if(t.w)wn++;t.hp-=t.dd});
+ const dead=ts.filter(t=>t.hp<=0);
+ if(a.side=='p')fury=Math.min(MAXF,fury+wn*FW+dead.reduce((s,t)=>s+T[t.k].kg,0));else fe=Math.min(MAXF,fe+dead.reduce((s,t)=>s+T[t.k].kg,0));
+ U=U.filter(t=>t.hp>0);
+ logT=`${a.side=='p'?'你的':'敌方的'}${T[a.k].n}发动${ts.length>1?'群攻':'单体攻击'}，${ts.map(t=>T[t.k].n).join('、')}受到${ts.map(t=>t.dd).join('/')}点伤害${wn?'（命中弱点！）':''}${dead.length?'，'+dead.map(t=>T[t.k].n).join('、')+'倒下了！':'。'}`;
+ sel=a.side=='p'?a.id:null;mode=null;busy=true;render();
+ ts.forEach(t=>{const c=cell(t.x,t.y);if(!c)return;c.insertAdjacentHTML('beforeend',`<span class="fl${t.w?' w':''}">-${t.dd}${t.w?'!':''}</span>`);const e=c.querySelector('.u');if(e)e.classList.add('hit')});
+ setTimeout(()=>{if(!U.some(u=>u.side=='e'))over='win';else if(!U.some(u=>u.side=='p'))over='lose';if(over){render();return}if(a.side=='p'){busy=false;render()}else enemyStep()},800);
+}
+function endTurn(side){
+ if(!U.some(u=>u.side=='e'))over='win';
+ else if(!U.some(u=>u.side=='p'))over='lose';
+ if(over){busy=true;render();return}
+ if(side=='p'){turn='e';busy=true;sel=null;mode=null;U.forEach(u=>{if(u.side=='e'){u.mv=u.at=u.rb=false;u.sp=Math.min(T[u.k].ms,u.sp+T[u.k].rg)}});render();setTimeout(enemyStep,900)}
+ else{turn='p';busy=false;n++;ly=false;U.forEach(u=>{if(u.side=='p'){u.mv=u.at=u.rb=false;u.sp=Math.min(T[u.k].ms,u.sp+T[u.k].rg)}});render()}
+}
+function eRe(u){fe-=T[u.k].rc;u.mv=u.at=false;u.rb=true;logT=`敌方${T[u.k].n}斗气再燃，再次行动！`;render();setTimeout(enemyStep,800)}
+function eUlt(s){
+ const k=T[s.k].ult,ts=U.filter(t=>t.side=='p');busy=true;sel=null;mode=null;
+ ts.forEach(t=>{t.hp-=k.d});
+ const dead=ts.filter(t=>t.hp<=0);
+ fe=Math.min(MAXF,dead.reduce((a,t)=>a+T[t.k].kg,0));
+ U=U.filter(t=>t.hp>0);
+ logT=`敌方必杀！${T[s.k].n}发动「${k.n}」，我方全体受到${k.d}点伤害${dead.length?'，'+dead.map(t=>T[t.k].n).join('、')+'倒下了！':'。'}`;
+ render();
+ document.querySelector('.board').insertAdjacentHTML('beforeend',`<div class="fx">敌方必杀·${k.n}</div>`);
+ ts.forEach(t=>{const c=cell(t.x,t.y);if(!c)return;c.insertAdjacentHTML('beforeend',`<span class="fl">-${k.d}</span>`);const e=c.querySelector('.u');if(e)e.classList.add('hit')});
+ setTimeout(()=>{if(!U.some(u=>u.side=='p'))over='lose';render();if(!over)enemyStep()},1300);
+}
+function enemyStep(){
+ const es=U.filter(u=>u.side=='e'),ps=U.filter(u=>u.side=='p');
+ if(!es.length||!ps.length){endTurn('e');return}
+ if(fe>=MAXF){
+  const c=es.slice().sort((a,b)=>T[b.k].ult.d-T[a.k].ult.d)[0],d=T[c.k].ult.d;
+  if(ps.length>=2||ps.some(t=>t.hp<=d)){eUlt(c);return}
+ }
+ const val=(t,d)=>Math.min(t.hp,d)+(t.hp<=d?60+T[t.k].kg*2:0)+T[t.k].kg*.8;
+ const opp=(u,x,y)=>{const v={...u,x,y};let b=0;ps.forEach(t=>{if(T[u.k].r(v,t))b=Math.max(b,val(t,u.atk))});return b};
+ const dng=(u,x,y)=>{let s=0;ps.forEach(p=>{if(T[p.k].r(p,{x,y}))s+=dmgTo(p,u,atkOf(p))});return s};
+ const S=(u,x,y)=>{const d=dng(u,x,y);return opp(u,x,y)-d*.35-(d>=u.hp?40:0)};
+ const C=[];
+ es.forEach(u=>{
+  const idle=T[u.k].ig+6,ts=targets(u);
+  if(!u.at&&u.sp>=ONE){
+   ts.forEach(t=>{const sc=val(t,u.atk);if(sc>idle)C.push({sc,f:()=>attack(u,[t],u.atk,ONE)})});
+   if(u.sp>=ALL&&ts.length>1&&!T[u.k].s1){const d=Math.max(1,Math.round(u.atk*GF)),sc=ts.reduce((s,t)=>s+val(t,d),0)-12;if(sc>idle)C.push({sc,f:()=>attack(u,ts,d,ALL)})}
+  }
+  if(!u.mv&&u.sp>=MV){
+   const cur=S(u,u.x,u.y);
+   for(let x=3;x<6;x++)for(let y=0;y<3;y++){
+    if(x==u.x&&y==u.y)continue;
+    const o=at(x,y);
+    let dl=S(u,x,y)-cur;
+    if(o){if(o.side!='e')continue;dl+=S(o,u.x,u.y)-S(o,o.x,o.y)}
+    if(!u.at&&opp(u,x,y)>0&&u.sp<MV+ONE)dl-=15;
+    dl-=6;
+    if(dl>8)C.push({sc:dl+Math.random()*4,f:()=>doMove(u,x,y)});
+   }
+  }
+  if(u.at&&!u.rb&&fe>=T[u.k].rc&&u.sp>=ONE&&ts.length){
+   const b=Math.max(...ts.map(t=>val(t,u.atk))),k=ts.some(t=>t.hp<=u.atk);
+   if((k||b>=50)&&(fe<70||k))C.push({sc:b+20,f:()=>eRe(u)});
+  }
+ });
+ if(!C.length){
+  let g=0;es.forEach(u=>{if(!(u.mv||u.at||u.rb))g+=T[u.k].ig});
+  fe=Math.min(MAXF,fe+g);
+  logT=(logT.startsWith('敌方')?logT+' ':'')+'敌方回合结束'+(g?`（积攒了${g}点斗气）`:'')+'，轮到你了。';
+  endTurn('e');return;
+ }
+ C.sort((a,b)=>b.sc-a.sc);C[0].f();
+}
+function enemyOld(){
+ const es=U.filter(u=>u.side=='e');
+ let best=null;
+ const cand=(sc,u,ts,dmg,cost)=>{if(!best||sc>best.sc)best={sc,u,ts,dmg,cost}};
+ for(const u of es){
+  const ts=targets(u);if(!ts.length||u.at)continue;
+  if(u.sp>=ONE)ts.forEach(t=>cand(Math.min(t.hp,u.atk)+(t.hp<=u.atk?40:0)+Math.random()*10,u,[t],u.atk,ONE));
+  if(u.sp>=ALL&&ts.length>1&&!T[u.k].s1){
+   const d=Math.max(1,Math.round(u.atk*.7));
+   cand(ts.reduce((s,t)=>s+Math.min(t.hp,d)+(t.hp<=d?30:0),0)-10+Math.random()*10,u,ts,d,ALL);
+  }
+ }
+ if(best){attack(best.u,best.ts,best.dmg,best.cost);return}
+ if(1){
+  let mv=null;
+  for(const u of es){
+   if(u.mv||u.at||u.sp<MV+ONE||targets(u).length)continue;
+   const ox=u.x,oy=u.y;
+   for(let x=3;x<6;x++)for(let y=0;y<3;y++){
+    if(x==ox&&y==oy)continue;
+    const o=at(x,y);
+    if(o&&o.side!='e')continue;
+    u.x=x;u.y=y;if(o){o.x=ox;o.y=oy}
+    const c=targets(u).length;
+    u.x=ox;u.y=oy;if(o){o.x=x;o.y=y}
+    if(c>0&&(!mv||c+Math.random()>mv.c))mv={u,x,y,c:c+Math.random()};
+   }
+  }
+  if(mv){doMove(mv.u,mv.x,mv.y);return}
+ }
+ logT=(logT.startsWith('敌方')?logT+' ':'')+'敌方回合结束，轮到你了。';
+ endTurn('e');
+}
+let dn=null,dg=null;
+document.addEventListener('pointerdown',e=>{
+ const c=e.target.closest('.c');if(!c)return;
+ const x=+c.dataset.x,y=+c.dataset.y,u=at(x,y);
+ dn={px:e.clientX,py:e.clientY,u:u&&u.side=='p'&&u.id==sel&&mode=='move'&&turn=='p'&&!busy&&!over?u:null};
+});
+document.addEventListener('pointermove',e=>{
+ if(!dn)return;
+ if(!dg&&dn.u&&Math.hypot(e.clientX-dn.px,e.clientY-dn.py)>8){
+  dg=document.createElement('img');dg.className='ghost';dg.src=IMG[dn.u.k];document.body.append(dg);
+ }
+ if(dg){dg.style.left=e.clientX+'px';dg.style.top=e.clientY+'px'}
+});
+document.addEventListener('pointerup',e=>{
+ if(!dn)return;
+ const d=dn;dn=null;
+ const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest('.c');
+ if(dg){
+  dg.remove();dg=null;
+  if(c&&+c.dataset.x<=2){mode=null;askMove(d.u,+c.dataset.x,+c.dataset.y)}else render();
+  return;
+ }
+ if(c)tap(+c.dataset.x,+c.dataset.y);
+});
+document.addEventListener('pointercancel',()=>{dn=null;if(dg){dg.remove();dg=null}});
+reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+fileFormatVersion: 2
+guid: b89deb17c6ff2e0459f32046854a2cca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1147976205667084090
+    second: UI_AstroRing_0
+  - first:
+      213: -2977036503864231618
+    second: UI_AstroRing_1
+  - first:
+      213: -5367025404142084504
+    second: UI_AstroRing_2
+  - first:
+      213: -570176618837027252
+    second: UI_AstroRing_3
+  - first:
+      213: -5928823103907502617
+    second: UI_AstroRing_4
+  - first:
+      213: 4590011184824388817
+    second: UI_AstroRing_5
+  - first:
+      213: 5164379119203835642
+    second: UI_AstroRing_6
+  - first:
+      213: 5224824278925603841
+    second: UI_AstroRing_7
+  - first:
+      213: 6013636019956912544
+    second: UI_AstroRing_8
+  - first:
+      213: -5648196289093854357
+    second: UI_AstroRing_9
+  - first:
+      213: 4942566769425566659
+    second: UI_AstroRing_10
+  - first:
+      213: -7643205140992982421
+    second: UI_AstroRing_11
+  - first:
+      213: 9025046086637548881
+    second: UI_AstroRing_12
+  - first:
+      213: 7441331913741552184
+    second: UI_AstroRing_13
+  - first:
+      213: -3757924195635515564
+    second: UI_AstroRing_14
+  - first:
+      213: 3812455006731595557
+    second: UI_AstroRing_15
+  - first:
+      213: -6638330234479754439
+    second: UI_AstroRing_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_AstroRing_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 285
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8dc9229b19110f0800000000000000
+      internalID: -1147976205667084090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 26
+        width: 348
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e393dcf92117fa6d0800000000000000
+      internalID: -2977036503864231618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 343
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e1d95a4de7485b0800000000000000
+      internalID: -5367025404142084504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_3
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 373
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c465cf6d2635618f0800000000000000
+      internalID: -570176618837027252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_4
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 343
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5e67b9cc698bda0800000000000000
+      internalID: -5928823103907502617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_5
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 285
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc078a8adef2bf30800000000000000
+      internalID: 4590011184824388817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_6
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 218
+        width: 44
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afed695627f8ba740800000000000000
+      internalID: 5164379119203835642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_7
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 218
+        width: 44
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1047237dffd428840800000000000000
+      internalID: 5224824278925603841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_8
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 188
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1960a391ab47350800000000000000
+      internalID: 6013636019956912544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_9
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 188
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b91e686639d91b0800000000000000
+      internalID: -5648196289093854357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_10
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 84
+        width: 44
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cbc24a3a46879440800000000000000
+      internalID: 4942566769425566659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_11
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 21
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b628ca17b61ede590800000000000000
+      internalID: -7643205140992982421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_12
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 21
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1557f8b59976f3d70800000000000000
+      internalID: 9025046086637548881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_13
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 84
+        width: 44
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ac75e13fbe44760800000000000000
+      internalID: 7441331913741552184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 13
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fac4abadb29dbc0800000000000000
+      internalID: -3757924195635515564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_15
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 3
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f656e11af88e430800000000000000
+      internalID: 3812455006731595557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_AstroRing_16
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 13
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9334918b2d9efd3a0800000000000000
+      internalID: -6638330234479754439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_AstroRing_0: -1147976205667084090
+      UI_AstroRing_1: -2977036503864231618
+      UI_AstroRing_10: 4942566769425566659
+      UI_AstroRing_11: -7643205140992982421
+      UI_AstroRing_12: 9025046086637548881
+      UI_AstroRing_13: 7441331913741552184
+      UI_AstroRing_14: -3757924195635515564
+      UI_AstroRing_15: 3812455006731595557
+      UI_AstroRing_16: -6638330234479754439
+      UI_AstroRing_2: -5367025404142084504
+      UI_AstroRing_3: -570176618837027252
+      UI_AstroRing_4: -5928823103907502617
+      UI_AstroRing_5: 4590011184824388817
+      UI_AstroRing_6: 5164379119203835642
+      UI_AstroRing_7: 5224824278925603841
+      UI_AstroRing_8: 6013636019956912544
+      UI_AstroRing_9: -5648196289093854357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

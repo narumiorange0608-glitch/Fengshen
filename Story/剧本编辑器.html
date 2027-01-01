@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>封神剧本编辑器</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--paper:#f1f3f1;--sheet:#fbfcfb;--ink:#1d2624;--mut:#66716d;--line:#d5dbd8;--soft:#e6ebe8;--red:#b5362c;--blue:#2c5f8c;--jade:#2f7566;--gold:#8a6a1e;
+--serif:"Source Han Serif SC","Noto Serif SC","STZhongsong","SimSun",serif;--sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans);display:grid;grid-template:auto auto 1fr/228px minmax(0,1fr) minmax(340px,32vw);overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:4px;padding:4px 11px;white-space:nowrap}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}button.pri:hover{background:#972b23}
+button.bare{border-color:transparent;color:var(--mut);padding:2px 6px}button.bare:hover{color:var(--red);background:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
+input,select,textarea{background:transparent;border:1px solid transparent;border-radius:3px;padding:3px 6px;min-width:0}
+input:hover,select:hover,textarea:hover{border-color:var(--line)}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--jade);outline:none}
+select{border-color:var(--line);background:#fff;max-width:210px}
+::placeholder{color:#98a29e}
+/* 顶栏 */
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--sheet)}
+header h1{font:700 18px/1.2 var(--serif);margin-right:auto}
+#status{color:var(--mut);font-size:13px}#status.ok{color:var(--jade)}#status.bad{color:var(--red)}
+#bar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:9px 18px;background:#f6e9d2;border-bottom:1px solid #e2cfa6;flex-wrap:wrap}
+#bar span{flex:1;min-width:260px}
+#bar button{background:#fff}#bar button.pri{background:var(--red)}
+/* 左栏 */
+nav{grid-row:3;border-right:1px solid var(--line);padding:14px 0;overflow:auto}
+nav h2{font:600 12px/1 var(--sans);color:var(--mut);padding:0 18px;margin:0 0 8px}
+nav .it{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;padding:7px 12px 7px 15px;white-space:normal;line-height:1.4}
+nav .it:hover{background:var(--soft)}
+nav .it.on{background:var(--sheet);border-left-color:var(--red);font-weight:600}
+nav .it small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+nav .it small.warn{color:var(--red)}
+nav .add{margin:8px 18px 22px;border-style:dashed}
+/* 剧本区 */
+main{grid-row:3;overflow:auto;padding:22px 26px 50vh;background:var(--sheet)}
+.head input.title{font:700 25px/1.3 var(--serif);width:100%;padding:2px 6px;margin-left:-6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 4px;align-items:center;color:var(--mut)}
+.meta label{display:flex;align-items:center;gap:6px}.meta select,.meta input{color:var(--ink)}
+.meta input{border-color:var(--line);background:#fff}
+textarea{width:100%;resize:none;field-sizing:content;line-height:1.7;display:block;overflow:hidden}
+.note{margin:6px 0 14px;border-color:var(--line)!important;min-height:36px}
+.tools{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:36px 128px minmax(0,1fr);gap:8px;align-items:start;padding:5px 4px;border-radius:4px;position:relative}
+.row:hover{background:#f3f6f4}.row.sel{background:#e9f0ec}
+.no{color:#98a29e;font-size:12px;text-align:right;padding-top:6px;cursor:grab;user-select:none}
+.no:hover{color:var(--ink)}
+.who{padding-top:1px}.who select,.who input{width:100%;font-weight:600}
+.who select{border-color:transparent;background:transparent}.who select:hover{border-color:var(--line);background:#fff}
+.tag{display:inline-block;font-size:13px;color:var(--mut);padding:4px 6px}
+.f{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;min-height:32px}
+.f .n{width:64px}.f input{border-color:var(--line);background:#fff}.f .w{flex:1;min-width:150px}
+.sub{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--mut);font-size:12.5px;margin-top:2px}
+.sub select,.sub input{padding:1px 4px;color:var(--ink)}
+.sub .hold,.f .hold,.sub input.n{width:62px;border-color:var(--line);background:#fff}.row.sync{margin-left:22px;box-shadow:-3px 0 0 var(--jade)}
+.sub label{display:flex;align-items:center;gap:4px}
+.ops{visibility:hidden;display:flex;position:absolute;right:6px;top:-13px;z-index:2;background:#fff;border:1px solid var(--line);border-radius:4px;font-size:12.5px;line-height:1.5}.row:hover>.ops,.row:focus-within>.ops{visibility:visible}
+.narr textarea{font-family:var(--serif)}
+.t-note{background:#faf3e3}.t-label{margin-top:10px}.t-label input{font:700 16px var(--serif)}
+.gap{height:7px;position:relative;margin:-2px 0}
+.gap button{position:absolute;left:44px;top:-7px;z-index:3;padding:0 9px;font-size:12px;line-height:18px;background:var(--jade);color:#fff;border:0;opacity:0}
+.gap:hover button,.gap button:focus{opacity:1}
+.gap:hover::after,.gap.over::after{content:"";position:absolute;left:44px;right:0;top:3px;border-top:1px solid var(--jade)}
+.gap.over::after{border-top-width:3px;top:2px}
+.adds{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 4px 44px}
+.adds button{font-size:13px;color:var(--mut);background:#fff}
+.br{border-left:2px solid var(--line);margin:6px 0 10px;padding:2px 0 2px 12px}
+.br>.f:first-child{font-weight:600}.br .f button{font-weight:400}
+.br .row{grid-template-columns:26px 112px minmax(0,1fr)}.br .gap button,.br .gap::after{left:32px!important}.br .adds{padding-left:32px}
+.empty{color:var(--mut);padding:18px 0 6px 44px}
+/* 预览 */
+aside{grid-row:3;border-left:1px solid var(--line);padding:16px;overflow:auto}
+aside h2{font:600 13px var(--sans);color:var(--mut);margin:18px 0 6px}
+.stage{position:relative;aspect-ratio:16/9;background:#141a1b;overflow:hidden;container-type:inline-size;color:#f3f1e8;user-select:none}
+.stage .cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0a0e0f}.stage .cg.whole{object-fit:contain}
+.stage div.cg{display:grid;place-items:center;text-align:center;padding:8cqw;font:2.8cqw/1.8 var(--serif);white-space:pre-wrap}
+.stage .lay{position:absolute;inset:0;pointer-events:none}
+.stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .po{position:absolute;bottom:0;height:80%;max-width:52%;object-fit:contain;object-position:bottom;transition:opacity .25s,filter .25s;transform:translateX(-50%)}
+.stage .po.dim{filter:brightness(.55)}
+.stage .ac{position:absolute;height:26%;transform:translate(-50%,-100%)}
+.stage .ac.flip{transform:translate(-50%,-100%) scaleX(-1)}
+.stage .po.flip{transform:translateX(-50%) scaleX(-1)}
+.stage .ac.down{transform:translate(-50%,-60%) rotate(80deg)}
+.stage .dlg{position:absolute;left:5cqw;right:5cqw;bottom:3.4cqw;min-height:15cqw;background:rgba(17,23,24,.86);border-top:.25cqw solid var(--c,#c9b98d);padding:3cqw 4cqw 2cqw;font-size:2.7cqw;line-height:1.65;white-space:pre-wrap}
+.stage .nm{position:absolute;left:2.4cqw;top:-2.5cqw;background:var(--c);padding:.35cqw 2.2cqw;font:700 2.6cqw/1.6 var(--serif);color:#fff}
+.stage .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8cqw;background:rgba(10,14,15,.62);font:3.1cqw/1.9 var(--serif);white-space:pre-wrap}
+.stage .blk{position:absolute;inset:0;background:#000}
+.stage .chs{position:absolute;inset:0 22cqw 20cqw;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}
+.stage .chs button{background:rgba(17,23,24,.9);border:0;border-left:.6cqw solid var(--red);border-radius:0;color:#f3f1e8;font-size:2.6cqw;padding:1cqw 2.4cqw;text-align:left;white-space:normal}
+.stage .chs button:hover{background:var(--red)}
+.stage .cap{position:absolute;right:1.4cqw;top:1.2cqw;display:flex;flex-direction:column;gap:.6cqw;align-items:flex-end}
+.stage .cap span{background:rgba(0,0,0,.66);font-size:max(1.9cqw,11px);padding:.2cqw 1.2cqw;max-width:60cqw}
+.stage.pick{cursor:crosshair}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translate(-1%,1%)}50%{transform:translate(1%,-1%)}75%{transform:translate(-1%,-.5%)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.hint{color:var(--mut);font-size:13px;margin-top:8px}
+.iss{list-style:none;padding:0}.iss button{border:0;padding:3px 0;text-align:left;white-space:normal;color:var(--red)}
+/* 角色、素材 */
+.char{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.char>img,.char>.ph{width:96px;height:130px;object-fit:contain;object-position:bottom}
+.ph{display:grid;place-items:center;border:1px dashed var(--line);color:var(--mut);font-size:12px}
+.char .nmi{font:700 19px var(--serif);width:180px}
+.pics{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.pic{width:138px}.pic img,.pic .ph{width:138px;height:104px;object-fit:contain;background:var(--soft)}
+.pic input:not([type=checkbox]),.pic select{width:100%;max-width:none;margin-top:3px}
+.pic img.mir{transform:scaleX(-1)}button.bare.del{color:var(--red)}
+.pbtn{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.mxw{overflow-x:auto}.mx{border-collapse:collapse;margin-top:8px}.mx th,.mx td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;font-weight:400;font-size:12.5px}
+.mx th input{width:86px;font-weight:600}.mx td{min-width:158px}.box{height:92px;display:flex;align-items:flex-end;justify-content:center;background:var(--soft);margin-bottom:3px}.box.ph{align-items:center}.box img{height:88px;max-width:140px;object-fit:contain}
+.box.big{height:210px;margin:12px 0}.box.big img{height:200px;max-width:400px}.frs{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;max-height:38vh;overflow:auto}.frs>div{text-align:center;font-size:12.5px}.frs img{height:84px;max-width:260px;object-fit:contain;background:var(--soft)}
+.own{padding:10px 0 14px}.own h4{font:600 15px var(--sans);border-left:3px solid;padding-left:9px}.own h4 small{font-weight:400;color:var(--mut);margin-left:9px}
+.grid{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0 28px}
+.grid .pic{width:176px}.grid .pic img,.grid .pic .ph{width:176px;height:118px}
+.pic small{color:var(--mut);display:block;word-break:break-all;font-size:11.5px}
+h3{font:700 18px var(--serif);display:flex;gap:12px;align-items:center}
+/* 弹层 */
+#menu{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px rgba(29,38,36,.18);padding:8px;display:grid;grid-template-columns:1fr 1fr;width:440px;max-height:80vh;overflow:auto}
+#menu button{border:0;text-align:left;white-space:normal;padding:6px 10px}#menu button:hover{background:var(--soft)}
+#menu small{display:block;color:var(--mut);font-size:12px;line-height:1.35}
+dialog{margin:auto;border:0;padding:22px;width:min(680px,92vw);background:var(--sheet);color:var(--ink);box-shadow:0 16px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,26,27,.55)}
+dialog p{margin:8px 0}dialog textarea{border-color:var(--line);background:#fff;min-height:240px;max-height:50vh;overflow:auto}
+dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#play{position:fixed;inset:0;z-index:60;background:#0b0f10;display:grid;place-items:center}
+#play .stage{width:min(100vw,177.7vh)}
+#play .x{position:absolute;right:16px;top:14px;z-index:2;color:#fff;background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;padding:8px 18px;border-radius:4px}
+@media(max-width:1080px){body{grid-template-columns:180px minmax(0,1fr) 300px}main{padding-inline:14px}}
+@media(max-width:820px){body{display:block;overflow:auto}header{flex-wrap:wrap}nav,aside{border:0;border-bottom:1px solid var(--line)}main{padding-bottom:40px;overflow:visible}.row,.br .row{grid-template-columns:24px 92px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>封神剧本编辑器</h1>
+  <span id="status" role="status"></span>
+  <button data-a="undo" title="Ctrl+Z">撤销</button>
+  <button data-a="import">导入</button>
+  <button data-a="export">导出备份</button>
+  <button data-a="playHere">从选中处试演</button>
+  <button class="pri" data-a="play">试演本场景</button>
+</header>
+<div id="bar" hidden></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+<aside id="side"></aside>
+<div id="menu" hidden></div>
+<div id="play" hidden></div>
+<div id="toast" hidden></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" hidden>
+<script>
+"use strict";
+const DATA_FILE="剧本数据.json",ASSET_DIR="素材",LS="fengshen-story-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- 内置素材与初始剧本 ---------- */
+const UNITS=[["Nezha","哪吒","ally"],["JinXia","金霞","ally"],["JiaDing","家丁","ally"],["XiaBing","虾兵","enemy"],["XieJiang","蟹将","enemy"],["YeCha","夜叉","enemy"]];
+const BUILTIN=[{id:"bgp",kind:"bg",name:"海滩",file:"Assets/Sprite/BGP.png",thumb:"thumbs/BGP.jpg"},{id:"bgp_full",kind:"bg",name:"海滩（全景）",file:"Assets/Sprite/BGP_Full.png",thumb:"thumbs/BGP_Full.jpg"}];
+/* 自带 Sprite：站立一张，奔跑若干帧；s 是相对站立图的显示高度 */
+/* 正面图相对侧面图的显示高度，和 Unity 里的换算一致 */
+const FRONT={Nezha:1.067,JinXia:1.008,JiaDing:1.056,XiaBing:1.145,XieJiang:1.01,YeCha:1.061};
+const RUNS={Nezha:[4,.973],JinXia:[4,.977],JiaDing:[3,1.022],XiaBing:[3,1.026],XieJiang:[3,1.063],YeCha:[4,1.011]};
+for(const [k,n] of UNITS){const b=(id,move,name,file,s)=>BUILTIN.push({id,kind:"sprite",own:"ch_"+k,move,name,file:"Assets/Sprite/Units/"+file,thumb:"thumbs/"+file.split("/").pop(),s});
+  b(k+"_Side","stand",n+" 站立",k+"_Side.png",1);b(k+"_Front","front",n+" 正面站立",k+"_Front.png",FRONT[k]);for(let i=0;i<RUNS[k][0];i++)b(k+"_Run_"+i,"run",`${n} 奔跑 ${i+1}`,`Run/${k}_Run_${i}.png`,RUNS[k][1])}
+const MOVE0=[["stand","站立"],["front","正面站立"],["run","奔跑"],["walk","行走"],["attack","攻击"]],FACE0=[["serious","严肃"],["happy","开心"]];
+const ownFrames=(c,k)=>BUILTIN.filter(b=>b.own==c.id&&b.move==k).map(b=>b.id);
+/* 每个角色一张「动作 × 表情」表，格子里按顺序放帧 */
+function setup(c,own){const mk=L=>L.map(([k,name])=>({id:c.id+"_"+k,k,name}));c.moves=mk(MOVE0);c.faces=mk(FACE0);c.cells={};
+  if(own)for(const k of ["stand","front","run"]){const f=ownFrames(c,k);if(f.length)c.cells[`${c.id}_${k}|${c.id}_serious`]={frames:f,cols:1}}return c}
+function fresh(){
+  return {format:"fengshen-story",version:4,savedAt:0,
+    scenes:[
+      {id:"sc_pre",name:"痛打夜叉_战前",kind:"event",bg:"bgp",bgm:"",note:"",next:"S:sc_battle",events:[]},
+      {id:"sc_battle",name:"痛打夜叉_战斗",kind:"battle",note:"Unity 里已经做好的战斗场景。",win:"S:sc_post",lose:"end"},
+      {id:"sc_post",name:"痛打夜叉_战后",kind:"event",bg:"bgp",bgm:"",note:"",next:"end",events:[]}],
+    chars:UNITS.map(([k,n,s])=>setup({id:"ch_"+k,name:n,side:s,slot:s=="ally"?"左":"右",note:"",pics:[]},true)),
+    assets:[],hidden:[]};
+}
+const TYPES={
+  say:["对话","某个角色说一句话"],narr:["旁白","没有说话人的叙述文字"],
+  choice:["分支选项","让玩家选，每个选项有自己的后续"],cond:["条件判断","根据记录过的变量走不同内容"],
+  show:["立绘","登场后一直留着，直到退场"],act:["场景小人","用 Sprite 在场景里走动、攻击、倒下"],
+  bg:["切换背景","换一张背景图"],cg:["插画","全屏播放一张图"],fx:["画面效果","黑屏、闪白、震动等"],
+  sound:["音乐音效","播放或停止"],wait:["等待","停顿几秒"],
+  set:["记录变量","记住玩家的选择或状态"],label:["段落","给跳转用的标记"],
+  jump:["跳转","去某个段落或场景"],note:["给 Claude 的说明","以上都表达不了的，直接写"]};
+const TRANS=["淡入淡出","经过黑屏","直接切换"];
+const SLOTS=["左","中左","中","中右","右"],SLOTX={左:17,中左:34,中:50,中右:66,右:83};
+const ACTS=["出现","走到","跑到","转向","攻击","受击","倒下","换表情","消失","其他动作"],MOVEOF={走到:"walk",跑到:"run",攻击:"attack"},MOVES=["出现","走到","跑到"];
+const FX=["黑屏","从黑屏恢复","闪白","震动","自定义"];
+/* 可以勾「和上一条同时」的事件；上一条必须是会在画面上演出来的 */
+const SYNC=["show","act","bg","fx","sound","narr"],SHOWN=[...SYNC,"say","wait","cg"];
+const canSync=(L,i)=>i>0&&SYNC.includes(L[i].t)&&SHOWN.includes(L[i-1].t)&&(L[i].t!="narr"||noText(L,i-1));
+/* 同一时间只能有一段文字：旁白所在的这一组里不能已经有对话或旁白 */
+function noText(L,j){for(;;j--){if(["say","narr"].includes(L[j].t))return false;if(!isSync(L,j))return true}}
+const isSync=(L,i)=>!!L[i].sync&&canSync(L,i);
+function make(t,list,i){
+  const e={id:uid(),t};
+  const prev=(list||[]).slice(0,i).filter(x=>x.t=="say").reverse();
+  if(t=="say"){const a=prev[0],b=prev.find(x=>a&&x.char!=a.char);Object.assign(e,{char:(b||a||{char:D.chars[0]?.id||""}).char,alias:"",pic:"",text:"",hide:false})}
+  if(t=="narr")Object.assign(e,{text:"",style:"对话框",hold:0});
+  if(t=="choice")Object.assign(e,{text:"",opts:[opt(),opt()]});
+  if(t=="cond")Object.assign(e,{flag:"",op:"=",val:"是",yes:[],yesTo:"next",no:[],noTo:"next"});
+  if(t=="show"){const c=D.chars[0];Object.assign(e,{char:c?.id||"",act:"登场",pic:"",slot:c?.slot||"左",anim:"淡入"})}
+  if(t=="act")Object.assign(e,{char:D.chars[0]?.id||"",act:"出现",x:50,y:80,face:"右",mood:"",move:"",sec:1,note:""});
+  if(t=="bg")Object.assign(e,{img:"",trans:"淡入淡出",sec:1});
+  if(t=="cg")Object.assign(e,{act:"显示",img:"",stay:"点击后收起",hold:3,trans:"淡入淡出",sec:1,fit:"铺满",note:""});
+  if(t=="fx")Object.assign(e,{fx:"黑屏",sec:1,note:""});
+  if(t=="sound")Object.assign(e,{act:"播放音效",file:"",note:""});
+  if(t=="wait")e.sec=1;
+  if(t=="set")Object.assign(e,{flag:"",op:"设为",val:"是"});
+  if(t=="label")e.name="新段落";
+  if(t=="jump")e.to="end";
+  if(t=="note")e.text="";
+  return e;
+}
+const opt=()=>({id:uid(),text:"",events:[],to:"next",useIf:false,flag:"",op:"=",val:"是"});
+
+/* ---------- 状态 ---------- */
+let D,view="scene",sceneId,sel=null,undo=[],lastSnap,reg={},lists={};
+let dir=null,pendingDir=null,mtime=0,conflict=false,saveT,chain=Promise.resolve(),dirty=false,backedUp=false;
+const scene=()=>D.scenes.find(s=>s.id==sceneId);
+const char=id=>D.chars.find(c=>c.id==id);
+const allAssets=()=>[...BUILTIN.filter(a=>!D.hidden.includes(a.id)),...D.assets];
+const asset=id=>D.assets.find(a=>a.id==id)||BUILTIN.find(a=>a.id==id);
+const src=a=>!a?"":a.thumb||a.file.replace(/^Story\//,"").split("/").map(encodeURIComponent).join("/");
+/* 选中的表情没有图时用第一张立绘；一张立绘都没有就先用 Sprite 顶替 */
+const lookOf=(c,pid)=>{if(!c)return null;const p=[c.pics.find(p=>p.id==pid),...c.pics].find(p=>p&&asset(p.img));if(p)return{a:asset(p.img),flip:p.flip};const f=framesOf(c,"stand"),a=f&&f.cols<2&&f.list[0];return a?{a}:null};
+/* 找某动作、某表情的帧；没有就依次退到同动作其他表情、站立 */
+function framesOf(c,move,face,rest="stand"){const ms=[c.moves.find(m=>m.id==move||m.k==move),c.moves.find(m=>m.k==rest),c.moves.find(m=>m.k=="stand"),...c.moves],fs=[c.faces.find(f=>f.id==face),...c.faces];
+  for(const m of ms)if(m)for(const f of fs)if(f){const q=cellOf(c,m.id+"|"+f.id);if(q)return{...q,k:m.k}}return null}
+/* 小人此刻用哪组图、要不要镜像。朝正面时站着用正面图，走和跑仍用侧面图，方向看往哪边移动 */
+function poseOf(c,a){const f=a.face=="正面"&&!["walk","run"].includes(a.move)?"front":"stand",q=framesOf(c,a.move||f,a.mood,f);return q&&{q,flip:q.k!="front"&&a.dir!=(c.side=="enemy"?"左":"右")}}
+function cellOf(c,key){const q=c.cells[key],list=(q?.frames||[]).map(asset).filter(Boolean);return list.length?{list,cols:list.length==1?Math.max(1,+q.cols||1):1}:null}
+/* 帧动画：data-fr 里是帧列表，由 setInterval 统一换帧 */
+const pack=q=>{const a=q.list[0],n=q.cols;return{f:n>1?Array.from({length:n},(_,i)=>[src(a),i/(n-1)*100]):q.list.map(a=>[src(a)]),ar:n>1&&a.w?a.w/n/a.h:0,s:a.s||1}};
+const look=d=>d.ar?`aspect-ratio:${d.ar};object-fit:cover;object-position:${d.f[0][1]}% 0;`:"";
+const spr=(q,name,cls="",css="",x="")=>{const d=pack(q);return`<img src="${esc(d.f[0][0])}" alt="${esc(name)}" class="${cls}" style="${look(d)}${css.replace("SCALE",d.s)}" data-fr="${esc(JSON.stringify(d))}" ${x} draggable="false">`};
+function setFrames(el,q){const d=pack(q);el.dataset.fr=JSON.stringify(d);el._fr=null;el.src=d.f[0][0];el.style.height=26*d.s+"%";el.style.aspectRatio=d.ar||"";el.style.objectFit=d.ar?"cover":"";el.style.objectPosition=d.ar?d.f[0][1]+"% 0":""}
+const PRE={};let tick=0;
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{tick++;document.querySelectorAll("img[data-fr]").forEach(el=>{const d=el._fr||(el._fr=JSON.parse(el.dataset.fr));if(d.f.length<2)return;
+  d.f.forEach(([u])=>PRE[u]||(PRE[u]=new Image,PRE[u].src=u));const[u,x]=d.f[tick%d.f.length];if(x!==undefined)el.style.objectPosition=x+"% 0";else if(el.getAttribute("src")!=u)el.src=u})},130);
+const picOf=(c,pid)=>lookOf(c,pid)?.a;
+const img=(a,cls="",x="")=>a?`<img src="${esc(src(a))}" alt="${esc(a.name)}" class="${cls}" ${x} draggable="false">`:"";
+const charColor=c=>!c?"#55605c":c.side=="ally"?"#b5362c":c.side=="enemy"?"#2c5f8c":"#4d6b3f";
+function valid(d){return d&&d.format=="fengshen-story"&&Array.isArray(d.scenes)&&Array.isArray(d.chars)}
+/* 角色改名：旧数据里的名字和素材编号跟着换 */
+const RENAMED=[["鹤\u7ae5","金霞"],["He\u0054ong","JinXia"]];
+/* 第 1 版把战斗 Sprite 当立绘用；第 2 版起立绘只放用户上传的图 */
+const UNITPIC=new RegExp(`^(${UNITS.map(u=>u[0]).join("|")})_(Side|Front)$`);
+function split(){const std=new Set(D.chars.flatMap(c=>c.pics.filter(p=>/^p_\w+S$/.test(p.id)&&UNITPIC.test(p.img)).map(p=>p.id))),used=new Set;D.scenes.forEach(s=>s.events&&walk(s.events,e=>{if(std.has(e.pic))e.pic=""}));D.scenes.forEach(s=>s.events&&walk(s.events,e=>e.pic&&used.add(e.pic)));
+  for(const c of D.chars){c.pics.forEach(p=>{if(UNITPIC.test(p.img))p.img=""});c.pics=c.pics.filter(p=>p.img||used.has(p.id)||!/^p_\w+[SF]$/.test(p.id));
+    c.pics.forEach(p=>{const a=D.assets.find(a=>a.id==p.img);if(a)a.char=a.char||c.id})}
+  D.assets.forEach(a=>{if(a.kind=="portrait"&&!a.char)a.kind="sprite"});D.version=2}
+/* 第 3 版起 Sprite 按 动作 × 表情 存放，正面图不再使用 */
+function grid(){for(const c of D.chars){if(!c.moves){const k=c.sprite||"",cut=D.hidden.includes(k);setup(c,UNITPIC.test(k)&&!cut);const a=D.assets.find(a=>a.id==k);if(a){a.char=c.id;c.cells[`${c.id}_stand|${c.id}_serious`]={frames:[k],cols:1}}}delete c.sprite}
+  D.hidden=D.hidden.filter(id=>BUILTIN.some(b=>b.id==id&&b.kind!="sprite"));D.version=3}
+/* 第 4 版起每个角色多一行「正面站立」 */
+function front(){for(const c of D.chars)if(!c.moves.some(m=>m.k=="front")){const id=c.id+"_front",f=ownFrames(c,"front"),face=c.faces.find(f=>f.k=="serious");c.moves.splice(c.moves.findIndex(m=>m.k=="stand")+1,0,{id,k:"front",name:"正面站立"});if(f.length&&face)c.cells[id+"|"+face.id]={frames:f,cols:1}}D.version=4}
+function adopt(d){let j=JSON.stringify(d);for(const [a,b] of RENAMED)j=j.replaceAll(a,b);const files=(d.assets||[]).map(a=>a.file);d=JSON.parse(j);D=d;D.assets=D.assets||[];D.assets.forEach((a,i)=>a.file=files[i]);D.hidden=D.hidden||[];if(!(D.version>=2))split();if(!(D.version>=3))grid();if(!(D.version>=4))front();
+  /* 自带的哪吒奔跑从 2 帧补到 4 帧 */
+  for(const c of D.chars)for(const q of Object.values(c.cells))if(q.frames.join()=="Nezha_Run_0,Nezha_Run_1")q.frames=ownFrames(c,"run");
+  lastSnap=JSON.stringify(D);if(!scene())sceneId=D.scenes[0]?.id;sel=null}
+/* 遍历一个事件列表里的全部事件（含分支内） */
+function walk(list,fn,path=[]){list.forEach((e,i)=>{const p=[...path,{list,i,after:"next"}];fn(e,p);
+  if(e.t=="choice")e.opts.forEach(o=>walk(o.events,fn,setAfter(p,o.to)));
+  if(e.t=="cond"){walk(e.yes,fn,setAfter(p,e.yesTo));walk(e.no,fn,setAfter(p,e.noTo))}})}
+const setAfter=(p,to)=>{const q=[...p];q.childAfter=to;return q};
+function pathTo(s,id){let r=null;const rec=(list,path,after)=>{for(let i=0;i<list.length;i++){const e=list[i],p=[...path,{list,i,after}];
+  if(e.id==id){r=p;return}
+  if(e.t=="choice")for(const o of e.opts){if(o.id==id){r=p;return}rec(o.events,p,o.to);if(r)return}
+  if(e.t=="cond"){rec(e.yes,p,e.yesTo);if(r)return;rec(e.no,p,e.noTo);if(r)return}}};
+  rec(s.events||[],[],"next");return r}
+function index(){reg={};lists={};D.scenes.forEach(s=>{reg[s.id]=s;if(s.events){lists[s.id]=s.events;walk(s.events,e=>{reg[e.id]=e;
+  if(e.t=="choice")e.opts.forEach(o=>{reg[o.id]=o;lists[o.id]=o.events});
+  if(e.t=="cond"){lists[e.id+":yes"]=e.yes;lists[e.id+":no"]=e.no}})}});
+  D.chars.forEach(c=>{reg[c.id]=c;[...c.pics,...c.moves,...c.faces].forEach(p=>reg[p.id]=p)});D.assets.forEach(a=>reg[a.id]=a)}
+function commit(){const j=JSON.stringify(D);if(j==lastSnap)return;undo.push(lastSnap);if(undo.length>200)undo.shift();lastSnap=j;touch()}
+function touch(){dirty=true;clearTimeout(saveT);saveT=setTimeout(save,500);status()}
+function doUndo(){commit();if(!undo.length)return toast("没有可以撤销的操作");const v=undo.pop(),had=D.assets.map(a=>a.id);D=JSON.parse(v);lastSnap=v;if(!scene())sceneId=D.scenes[0]?.id;touch();render();bringBack(had)}
+
+/* ---------- 保存：浏览器缓存 + 项目文件夹 ---------- */
+const canFS=()=>typeof showDirectoryPicker=="function";
+function idb(mode,fn){return new Promise((ok,no)=>{const r=indexedDB.open("fengshen-story",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onerror=()=>no(r.error);
+  r.onsuccess=()=>{const t=r.result.transaction("h",mode),q=fn(t.objectStore("h"));t.oncomplete=()=>{ok(q.result);r.result.close()};t.onerror=()=>no(t.error)}})}
+function save(){clearTimeout(saveT);if(!dirty)return chain;D.savedAt=Date.now();lastSnap=JSON.stringify(D);
+  let cached=true;try{localStorage.setItem(LS,lastSnap)}catch{cached=false}
+  if(!dir||conflict){if(cached)dirty=!!conflict;status(cached?"":"浏览器缓存写不进去，请连接文件夹或导出备份");return chain}
+  dirty=false;
+  return chain=chain.then(writeFile).catch(e=>{dirty=true;status("没能写入文件："+e.message)})}
+async function readFile(){try{const f=await(await dir.getFileHandle(DATA_FILE)).getFile();return{t:f.lastModified,text:await f.text()}}catch(e){if(e.name=="NotFoundError")return null;throw e}}
+async function put(d,name,body){const w=await(await d.getFileHandle(name,{create:true})).createWritable();await w.write(body);await w.close()}
+async function writeFile(){
+  const cur=await readFile();
+  if(cur&&mtime&&cur.t!=mtime){conflict=true;dirty=true;showBar();status();return}
+  if(cur&&!backedUp){const b=await dir.getDirectoryHandle("备份",{create:true}),d=new Date(),z=n=>String(n).padStart(2,"0");
+    await put(b,`剧本数据_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.json`,cur.text)}
+  backedUp=true;
+  await put(dir,DATA_FILE,JSON.stringify(D,null,1));mtime=(await readFile()).t;markSynced();status()}
+const markSynced=()=>{try{localStorage.setItem(LS+"-synced",D.savedAt)}catch{}};
+async function link(h){
+  if(await h.requestPermission({mode:"readwrite"})!="granted")return toast("没有得到写入许可，内容暂时只存在浏览器里");
+  try{await h.getFileHandle("剧本编辑器.html")}catch{return toast("请选 剧本编辑器.html 所在的 Story 文件夹")}
+  dir=h;pendingDir=null;
+  const cur=await readFile();let d=null;
+  if(cur){try{d=JSON.parse(cur.text)}catch{}if(!valid(d)){dir=null;return toast("剧本数据.json 内容损坏，没有覆盖它。请先把它移走或改名")}}
+  mtime=cur?cur.t:0;
+  /* 以上次同步的时间为准，判断是哪一边改过；两边都改过才让用户选 */
+  const synced=+localStorage.getItem(LS+"-synced")||0,mine=(D.savedAt||0)>synced||dirty,theirs=d&&d.savedAt!=synced;
+  if(d&&mine&&theirs&&JSON.stringify({...d,savedAt:0})!=JSON.stringify({...D,savedAt:0})){conflict=true;dirty=true}
+  else if(d&&!mine){adopt(d);undo=[];dirty=false;try{localStorage.setItem(LS,JSON.stringify(D))}catch{}markSynced()}
+  else dirty=true
+  try{await idb("readwrite",s=>s.put(h,"dir"))}catch{}
+  await save();showBar();render();status();if(!conflict)toast("已连接，之后会自动保存")}
+async function connect(){try{await link(pendingDir||await showDirectoryPicker({id:"fengshen-story",mode:"readwrite"}))}catch(e){if(e.name!="AbortError"){dir=null;pendingDir=null;showBar();toast("连接失败："+e.message)}}}
+function status(err){const s=$("#status");s.className="";
+  if(err){s.className="bad";s.textContent=err}
+  else if(conflict){s.className="bad";s.textContent="已暂停保存"}
+  else if(dirty)s.textContent="正在保存…";
+  else if(dir){s.className="ok";s.textContent="已存到 Story/"+DATA_FILE+(D.savedAt?" "+new Date(D.savedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"")}
+  else s.textContent="只存在这个浏览器里"}
+function showBar(){const b=$("#bar");b.hidden=!!dir&&!conflict;if(b.hidden)return;
+  b.innerHTML=conflict?`<span>剧本数据.json 在别处被改过。用哪一份？</span><button data-a="useFile">读取文件里的</button><button data-a="useMine">用这里的覆盖</button>`
+  :!canFS()?`<span>这个浏览器不能直接写入文件夹，请改用 Edge 或 Chrome 打开。也可以填完后点「导出备份」，把文件放进 Story 文件夹。</span>`
+  :pendingDir?`<span>重新打开网页后，需要你再允许一次写入 Story 文件夹。</span><button class="pri" data-a="connect">允许并继续</button>`
+  :`<span>连接项目里的 Story 文件夹（D:\\Unity\\Fengshen\\Story），剧本会自动存进去，Claude 才能读到。</span><button class="pri" data-a="connect">连接 Story 文件夹</button>`}
+
+/* ---------- 界面片段 ---------- */
+const o=(v,t,cur)=>`<option value="${esc(v)}"${v==cur?" selected":""}>${esc(t)}</option>`;
+const pick=(e,f,arr,x="")=>`<select data-id="${e.id}" data-f="${f}" ${x}>${arr.map(a=>Array.isArray(a)?o(a[0],a[1],e[f]):o(a,a,e[f])).join("")}</select>`;
+const inp=(e,f,ph="",cls="",x="")=>`<input data-id="${e.id}" data-f="${f}" value="${esc(e[f])}" placeholder="${esc(ph)}" aria-label="${esc(ph||f)}" class="${cls}" ${x}>`;
+const num=(e,f,x="")=>inp(e,f,f=="sec"?"秒":f,"n",`type="number" step="any" ${x}`);
+const area=(e,f,ph)=>`<textarea rows="1" data-id="${e.id}" data-f="${f}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(e[f])}</textarea>`;
+const charSel=(e,none)=>`<select data-id="${e.id}" data-f="char" data-r aria-label="角色">${none?o("",none,e.char):""}${!char(e.char)&&(e.char||!none)?o(e.char,"（选角色）",e.char):""}${D.chars.map(c=>o(c.id,c.name||"（未命名）",e.char)).join("")}</select>`;
+const picSel=e=>{const c=char(e.char);return c&&c.pics.length?`<select data-id="${e.id}" data-f="pic" aria-label="表情">${o("",e.t=="say"?"表情不变":"默认立绘",e.pic)}${c.pics.map(p=>o(p.id,p.name||"（未命名）",e.pic)).join("")}</select>`:""};
+const moodSel=e=>{const c=char(e.char);return c?`<select data-id="${e.id}" data-f="mood" data-r aria-label="小人表情">${o("",e.act=="换表情"?"（选表情）":"表情不变",e.mood||"")}${c.faces.map(f=>o(f.id,f.name||"（未命名）",e.mood)).join("")}</select>`:""};
+const moveSel=e=>{const c=char(e.char);return c?`<select data-id="${e.id}" data-f="move" data-r aria-label="动作图">${o("","（用文字说明）",e.move||"")}${c.moves.map(m=>o(m.id,m.name||"（未命名）",e.move)).join("")}</select>`:""};
+const assetSel=(e,f,kind,none)=>`<select data-id="${e.id}" data-f="${f}" data-r aria-label="素材">${o("",none,e[f])}${allAssets().filter(a=>a.kind==kind).map(a=>o(a.id,a.name,e[f])).join("")}</select>`;
+function targets(cur,next,s=scene()){const L=[];if(s?.events)walk(s.events,e=>e.t=="label"&&L.push(e));
+  const known=["next","end",...L.map(l=>"L:"+l.id),...D.scenes.map(x=>"S:"+x.id)].includes(cur);
+  return(known?"":o(cur,"（目标已删除）",cur))+(next?o("next",next,cur):"")+o("end",s?.kind=="battle"?"到此结束":"结束本场景",cur)
+  +(L.length?`<optgroup label="段落">${L.map(l=>o("L:"+l.id,l.name||"（未命名段落）",cur)).join("")}</optgroup>`:"")
+  +`<optgroup label="场景">${D.scenes.map(x=>o("S:"+x.id,x.name||"（未命名场景）",cur)).join("")}</optgroup>`}
+const toSel=(e,f,next)=>`<select data-id="${e.id}" data-f="${f}" aria-label="之后去哪">${targets(e[f],next)}</select>`;
+const flags=()=>{const s=new Set;D.scenes.forEach(c=>c.events&&walk(c.events,e=>e.t=="set"&&e.flag&&s.add(e.flag)));return[...s]};
+const condF=e=>`${inp(e,"flag","变量名","",'list="flags" style="width:130px"')}${pick(e,"op",[["=","等于"],["≠","不等于"],["≥","大于等于"],["≤","小于等于"]])}${inp(e,"val","值","n")}`;
+
+/* 每类事件的内容 */
+const ROW={
+  say:e=>[charSel(e,"（无名）"),`${area(e,"text","台词")}<div class="sub">${picSel(e)}<label>显示名 ${inp(e,"alias",char(e.char)?.name||"不填则无名","",'style="width:92px"')}</label><label><input type="checkbox" data-id="${e.id}" data-f="hide" ${e.hide?"checked":""}>不显示立绘</label></div>`],
+  narr:e=>[0,`<div class="narr">${area(e,"text","旁白文字")}</div><div class="sub">${pick(e,"style",["对话框","画面中央","系统提示"],"data-r")}<label>停留 <input type="number" min="0" step="any" class="hold" data-id="${e.id}" data-f="hold" value="${e.hold||""}" placeholder="不限" aria-label="停留秒数"> 秒后自动继续（不填就等点击）</label></div>`],
+  choice:e=>[0,`${area(e,"text","选择前的提问（可不填）")}${e.opts.map((p,i)=>`<div class="br"><div class="f"><span class="tag">选项 ${i+1}</span>${inp(p,"text","选项文字","w")}
+    ${p.useIf?`<span class="tag">仅当</span>${condF(p)}<button class="bare" data-a="optIf" data-id="${p.id}">去掉条件</button>`:`<button class="bare" data-a="optIf" data-id="${p.id}">加出现条件</button>`}
+    <button class="bare" data-a="optDel" data-id="${p.id}" data-own="${e.id}" ${e.opts.length<2?"disabled":""}>删除选项</button></div>${listHtml(p.id)}
+    <div class="sub"><label>选完以上内容之后 ${toSel(p,"to","继续往下")}</label></div></div>`).join("")}<button data-a="optAdd" data-id="${e.id}">加一个选项</button>`],
+  cond:e=>[0,`<div class="f">如果 ${condF(e)}</div><div class="br"><div class="f">满足时</div>${listHtml(e.id+":yes")}<div class="sub"><label>之后 ${toSel(e,"yesTo","继续往下")}</label></div></div>
+    <div class="br"><div class="f">不满足时</div>${listHtml(e.id+":no")}<div class="sub"><label>之后 ${toSel(e,"noTo","继续往下")}</label></div></div>`],
+  show:e=>[charSel(e),`<div class="f">${pick(e,"act",["登场","换表情","移动","退场"],"data-r")}${e.act!="退场"?picSel(e):""}${["登场","移动"].includes(e.act)?pick(e,"slot",SLOTS):""}${e.act!="换表情"?pick(e,"anim",["淡入","滑入","直接切换"].map(a=>[a,e.act=="退场"?a.replace("入","出"):e.act=="移动"&&a!="直接切换"?(a=="淡入"?"淡出再淡入":"滑过去"):a])):""}</div>`],
+  act:e=>[charSel(e),`<div class="f">${pick(e,"act",ACTS,"data-r")}${MOVES.includes(e.act)?`<span>横 ${num(e,"x")} 纵 ${num(e,"y")}</span>`:""}${e.act=="其他动作"?moveSel(e):""}${e.act!="消失"?moodSel(e):""}${["换表情","消失"].includes(e.act)?"":`<span>朝 ${pick(e,"face",["左","右","正面"])}</span>`}<span>${num(e,"sec")} 秒</span></div>${inp(e,"note",e.act=="其他动作"&&!e.move?"写清楚做什么动作":"补充说明（可不填）","","style='width:100%;margin-top:4px;border-color:var(--line)'")}`],
+  bg:e=>[0,`<div class="f">${assetSel(e,"img","bg","（选背景）")}${pick(e,"trans",["淡入淡出","经过黑屏","直接切换"])}<span>${num(e,"sec")} 秒</span></div>`],
+  cg:e=>[0,e.act=="收起"?`<div class="f">${pick(e,"act",["显示","收起"],"data-r")}${pick(e,"trans",TRANS)}<span>${num(e,"sec")} 秒</span></div>`
+    :`<div class="f">${pick(e,"act",["显示","收起"],"data-r")}${assetSel(e,"img","cg","（选插画）")}<button class="bare" data-a="upload" data-k="cg" data-ac="image/*" data-e="${e.id}">上传</button>${pick(e,"stay",["点击后收起",["停几秒后收起","停几秒后自动收起"],["一直留着","留着，直到「收起」"]],"data-r")}${e.stay=="停几秒后收起"?`<label>停 <input type="number" min="0" step="any" class="hold" data-id="${e.id}" data-f="hold" value="${e.hold}" aria-label="停留秒数"> 秒</label>`:""}</div>
+    <div class="sub">${pick(e,"trans",TRANS)}<span>${num(e,"sec")} 秒</span>${pick(e,"fit",[["铺满","铺满画面（会裁边）"],["完整","完整显示（可能留黑边）"]],"data-r")}</div>${asset(e.img)?"":inp(e,"note","还没有图时，先写画面内容","","style='width:100%;margin-top:4px;border-color:var(--line)'")}${e.stay=="一直留着"?'<p class="hint" style="margin:4px 0 0">后面的对话会显示在插画上。插画会盖住小人和立绘，要收起时再加一条「插画：收起」。</p>':""}`],
+  fx:e=>[0,`<div class="f">${pick(e,"fx",FX,"data-r")}<span>${num(e,"sec")} 秒</span>${inp(e,"note",e.fx=="自定义"?"写清楚想要的效果":"补充说明（可不填）","w")}</div>`],
+  sound:e=>[0,`<div class="f">${pick(e,"act",["播放音效","播放音乐","停止音乐"],"data-r")}${e.act!="停止音乐"?assetSel(e,"file","audio","（还没有音频文件）")+inp(e,"note","想要的声音，例如：海浪拍岸","w"):""}</div>`],
+  wait:e=>[0,`<div class="f">${num(e,"sec")} 秒</div>`],
+  set:e=>[0,`<div class="f">把 ${inp(e,"flag","变量名","",'list="flags" style="width:150px"')}${pick(e,"op",["设为","增加"])}${inp(e,"val","值","n")}</div>`],
+  label:e=>[0,inp(e,"name","段落名","","style='width:100%'")],
+  jump:e=>[0,`<div class="f">去 ${toSel(e,"to")}</div>`],
+  note:e=>[0,area(e,"text","例如：夜叉从海里跳出来，水花四溅")]};
+function listHtml(key){const L=lists[key];
+  return L.map((e,i)=>{const[w,c]=ROW[e.t](e);return gap(key,i)+`<div class="row t-${e.t}${sel==e.id?" sel":""}${isSync(L,i)?" sync":""}" data-row="${e.id}"><div class="no" title="拖动排序">${i+1}</div><div class="who">${w?w+(e.t=="say"?"":`<span class="tag">${TYPES[e.t][0]}</span>`):`<span class="tag">${TYPES[e.t][0]}</span>`}</div><div>${c}${canSync(L,i)?`<div class="sub"><label><input type="checkbox" data-id="${e.id}" data-f="sync" data-r ${e.sync?"checked":""}>和上一条同时</label></div>`:""}</div>
+  <div class="ops"><button class="bare" data-a="up" data-id="${e.id}" title="上移" aria-label="上移">↑</button><button class="bare" data-a="down" data-id="${e.id}" title="下移" aria-label="下移">↓</button><button class="bare" data-a="dup" data-id="${e.id}">复制</button><button class="bare" data-a="del" data-id="${e.id}">删除</button></div></div>`}).join("")
+  +gap(key,L.length)+`<div class="adds">${["say","narr","choice","show","act","cg"].map(t=>`<button data-a="add" data-t="${t}" data-l="${key}" data-i="${L.length}">＋ ${TYPES[t][0]}</button>`).join("")}<button data-a="menu" data-l="${key}" data-i="${L.length}">更多…</button></div>`}
+const gap=(k,i)=>`<div class="gap" data-l="${k}" data-i="${i}"><button data-a="menu" data-l="${k}" data-i="${i}">插入</button></div>`;
+
+/* ---------- 渲染 ---------- */
+function render(){index();
+  const a=document.activeElement,fk=a?.dataset?.id&&a.dataset.f?[a.dataset.id,a.dataset.f,a.selectionStart]:null,m=$("#main"),top=m.scrollTop;
+  $("#nav").innerHTML=`<h2>场景</h2>${D.scenes.map(s=>{const n=issues(s).length;return`<button class="it${view=="scene"&&s.id==sceneId?" on":""}" data-a="scene" data-id="${s.id}">${esc(s.name||"（未命名）")}<small class="${n?"warn":""}">${s.kind=="battle"?"战斗":`${s.events.length} 个事件`}${n?`，${n} 处待补`:""}</small></button>`}).join("")}
+   <button class="add" data-a="newScene">＋ 新建场景</button><h2>资料</h2><button class="it${view=="chars"?" on":""}" data-a="chars">角色<small>${D.chars.length} 人</small></button><button class="it${view=="assets"?" on":""}" data-a="assets">素材<small>背景、插画、立绘、Sprite、音频</small></button>`;
+  m.innerHTML=(view=="chars"?charsHtml():view=="assets"?assetsHtml():sceneHtml())+`<datalist id="flags">${flags().map(f=>`<option value="${esc(f)}">`).join("")}</datalist>`;
+  m.scrollTop=top;grow();
+  if(fk){const el=field(fk[0],fk[1]);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(fk[2],fk[2])}catch{}}}
+  side()}
+const field=(id,f)=>document.querySelector(`#main [data-id="${id}"][data-f="${f}"]`);
+function grow(el){if(CSS.supports("field-sizing","content"))return;(el?[el]:document.querySelectorAll("#main textarea")).forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+2+"px"})}
+function sceneHtml(){const s=scene();if(!s)return`<p class="empty">还没有场景。点左侧「新建场景」开始。</p>`;const i=D.scenes.indexOf(s);
+  const head=`<div class="head">${inp(s,"name","场景名（会作为 Unity 场景名）","title")}</div><div class="meta"><label>类型 ${pick(s,"kind",[["event","事件"],["battle","战斗"]],"data-r")}</label>`;
+  const tail=`<button class="bare" data-a="scUp" ${i?"":"disabled"}>上移</button><button class="bare" data-a="scDown" ${i<D.scenes.length-1?"":"disabled"}>下移</button><button class="bare" data-a="scDup">复制</button><button class="bare" data-a="scDel">删除场景</button></div>`;
+  if(s.kind=="battle")return head+`<label>胜利后去 ${toSel(s,"win")}</label><label>失败后去 ${toSel(s,"lose")}</label>`+tail+area(s,"note","战斗说明：敌我阵容、胜负条件、战斗中的特殊事件等").replace("<textarea",'<textarea class="note"');
+  return head+`<label>背景 ${assetSel(s,"bg","bg","（未定）")}</label><label>背景音乐 ${inp(s,"bgm","想要的感觉或曲名")}</label><label>结束后去 ${toSel(s,"next")}</label>`+tail
+  +area(s,"note","场景简介：时间、地点、气氛（可不填）").replace("<textarea",'<textarea class="note"')
+  +`<div class="tools"><button data-a="paste">粘贴一段剧本</button></div>`
+  +(s.events.length?"":`<p class="empty">从第一句台词开始，或者粘贴写好的剧本。写台词时按 Ctrl+Enter 直接接下一句。</p>`)+listHtml(s.id)}
+function charsHtml(){return`<h3>角色 <button data-a="newChar">＋ 新角色</button></h3><p class="hint" style="margin-bottom:14px">每个角色的立绘可以放多张，一张对应一个表情，写台词时选用。还没有立绘的角色，预览里先用 Sprite 顶替。</p>`
+  +D.chars.map(c=>`<div class="char">${img(picOf(c))||'<div class="ph">没有立绘</div>'}<div><div class="f">${inp(c,"name","名字","nmi")}${pick(c,"side",[["ally","我方"],["enemy","敌方"],["other","其他"]],"data-r")}<label>立绘默认站 ${pick(c,"slot",SLOTS)}</label><button class="bare" data-a="charDel" data-id="${c.id}">删除</button></div>
+  ${inp(c,"note","性格、说话方式等备注（可不填）","","style='width:100%;margin-top:6px;border-color:var(--line)'")}
+  ${picsHtml(c)}</div></div>`).join("")}
+/* 一个角色名下的立绘，「角色」和「素材」两页共用 */
+function picsHtml(c){return`<div class="pics">${c.pics.map(p=>{const a=asset(p.img);return`<div class="pic">${img(a,p.flip?"mir":"")||'<div class="ph">还没有图</div>'}${inp(p,"name","表情名")}<label style="font-size:12.5px"><input type="checkbox" data-id="${p.id}" data-f="flip" data-r ${p.flip?"checked":""}> 左右翻转</label><div><button class="bare" data-a="upload" data-k="portrait" data-ac="image/*" data-c="${c.id}" data-p="${p.id}">${a?"换图":"上传图"}</button><button class="bare del" data-a="picDel" data-id="${p.id}" data-own="${c.id}">删除</button></div></div>`}).join("")}<div class="pbtn"><button data-a="upload" data-k="portrait" data-ac="image/*" data-c="${c.id}">＋ 上传立绘</button><button class="bare" data-a="picAdd" data-id="${c.id}">先只加表情名</button></div></div>`}
+/* 一个角色的 Sprite 表：行是动作，列是表情 */
+function gridHtml(c){const n=c.moves.length*c.faces.length,has=c.moves.flatMap(m=>c.faces.map(f=>cellOf(c,m.id+"|"+f.id))).filter(Boolean).length;
+  return`<section class="own"><h4 style="border-color:${charColor(c)}">${esc(c.name||"（未命名）")}<small>${has} / ${n} 格有图</small></h4><div class="mxw"><table class="mx"><tr><th></th>${c.faces.map(f=>`<th>${inp(f,"name","表情名")}${c.faces.length>1?`<button class="bare del" data-a="faceDel" data-id="${f.id}" data-c="${c.id}">删除</button>`:""}</th>`).join("")}</tr>
+  ${c.moves.map(m=>`<tr><th>${m.k?`<span class="tag">${esc(m.name)}</span>`:inp(m,"name","动作名")+`<button class="bare del" data-a="moveDel" data-id="${m.id}" data-c="${c.id}">删除</button>`}</th>${c.faces.map(f=>{const y=m.id+"|"+f.id,q=cellOf(c,y),at=`data-c="${c.id}" data-y="${y}"`,up=t=>`<button class="bare" data-a="upload" data-k="sprite" data-ac="image/*" ${at}>${t}</button>`;
+    return`<td>${q?`<div class="box">${spr(q,`${c.name} ${m.name} ${f.name}`)}</div><div>${q.cols>1?q.cols:q.list.length} 帧</div>${up("加图")}<button class="bare" data-a="cellEdit" ${at}>调整</button><button class="bare del" data-a="cellDel" ${at}>删除</button>`
+      :`<div class="box ph">还没有图</div>${up("上传")}${f.k=="serious"&&m.k&&ownFrames(c,m.k).length?`<button class="bare" data-a="cellOwn" data-m="${m.k}" ${at}>恢复自带</button>`:""}`}</td>`}).join("")}</tr>`).join("")}</table></div>
+  <button class="bare" data-a="moveAdd" data-id="${c.id}">＋ 动作</button><button class="bare" data-a="faceAdd" data-id="${c.id}">＋ 表情</button></section>`}
+/* 调整一格里的帧：顺序、删帧、横排图的帧数 */
+function framesDlg(cid,key){const c=char(cid),q=c.cells[key],d=$("#dlg"),L=(q?.frames||[]).filter(asset);if(!L.length)return d.close();const[m,f]=key.split("|").map(i=>reg[i]),at=`data-c="${cid}" data-y="${key}"`;
+  d.innerHTML=`<h3>${esc(c.name)}：${esc(m.name)}，${esc(f.name)}</h3><div class="box big">${spr(cellOf(c,key),"动画预览")}</div>${L.length==1?`<p><label>这张图里横排了 <input id="cols" type="number" min="1" max="24" value="${q.cols||1}" style="width:64px;border-color:var(--line);background:#fff"> 帧</label></p><p class="hint">整张 SpriteSheet 填实际帧数，会平均切开播放。单张图填 1。</p>`:""}
+  <div class="frs">${L.map((id,i)=>`<div>${img(asset(id))}<div>${i+1}</div><button class="bare" data-a="frL" data-i="${i}" ${at} ${i?"":"disabled"} aria-label="往前">←</button><button class="bare" data-a="frR" data-i="${i}" ${at} ${i<L.length-1?"":"disabled"} aria-label="往后">→</button><button class="bare del" data-a="frDel" data-i="${i}" ${at}>删除</button></div>`).join("")}</div><div class="end"><button class="pri" data-a="dlgX">完成</button></div>`;
+  if(!d.open)d.showModal();const n=$("#cols");if(n)n.onchange=()=>{q.cols=Math.min(24,Math.max(1,Math.round(+n.value)||1));commit();render();framesDlg(cid,key)}}
+function assetsHtml(){const sec=(k,n,ac,tip="")=>{const A=allAssets().filter(a=>a.kind==k&&!a.own&&!a.char),H=BUILTIN.filter(a=>a.kind==k&&D.hidden.includes(a.id)).length;
+  return`<h3>${n} <button data-a="upload" data-k="${k}" data-ac="${ac}">＋ 添加文件</button></h3>${tip}<div class="grid">${A.map(a=>`<div class="pic">${k=="audio"?`<audio controls src="${esc(src(a))}" style="width:176px"></audio>`:img(a)}${D.assets.includes(a)?inp(a,"name","素材名"):`<b>${esc(a.name)}</b>`}<small>${esc(a.file)}</small><button class="bare del" data-a="assetDel" data-id="${a.id}">删除素材</button></div>`).join("")||`<p class="hint">还没有。</p>`}</div>${H?`<p class="hint" style="margin:-14px 0 28px">已删除 ${H} 个游戏自带素材 <button class="bare" data-a="unhide" data-k="${k}">恢复</button></p>`:""}`};
+  return sec("bg","背景","image/*")+sec("cg","插画","image/*",`<p class="hint">全屏播放的图，建议 16:9 横图。在剧本里用「插画」事件播放。</p>`)
+  +`<h3>立绘</h3><p class="hint">按角色分开放，一次可以选多张，文件名会当作表情名。</p>${D.chars.map(c=>`<section class="own"><h4 style="border-color:${charColor(c)}">${esc(c.name||"（未命名）")}<small>${c.pics.filter(p=>asset(p.img)).length} 张</small></h4>${picsHtml(c)}</section>`).join("")}`
+  +`<div style="height:30px"></div>`+`<h3>Sprite</h3><p class="hint">场景里走动的像素小人，按动作和表情分开放。「正面站立」放面朝镜头的图，在「场景小人」里把朝向选成「正面」就会用它；其他动作用侧面图。一格可以放多张帧图，一次选中时按文件名排序；也可以放一整张横排 SpriteSheet，再点「调整」填帧数。侧面图我方画成朝右，敌方画成朝左。空着的格子会先用同动作的其他表情，再没有就用站立图。</p>${D.chars.map(gridHtml).join("")}<div style="height:30px"></div>`
+  +(D.assets.some(a=>a.kind=="sprite"&&!a.char)?sec("sprite","其他 Sprite","image/*"):"")+sec("audio","音频","audio/*")
+  +`<p class="hint">上传的文件会复制到 Story/${ASSET_DIR}，原文件不动。删除上传的素材时，文件会移到 Story/${ASSET_DIR}/已删除；删除游戏自带的素材只是不再列出，Unity 里的文件不受影响。</p>`}
+
+/* ---------- 检查 ---------- */
+function issues(s){const r=[],add=(id,m)=>r.push([id,m]);
+  const labels=new Set;if(s.events)walk(s.events,e=>e.t=="label"&&labels.add(e.id));
+  const bad=t=>t&&((t[0]=="S"&&!D.scenes.some(x=>x.id==t.slice(2)))||(t[0]=="L"&&!labels.has(t.slice(2))));
+  if(!s.name.trim())add(s.id,"场景没有名字");else if(/[\\/:*?"<>|]/.test(s.name))add(s.id,"场景名不能含有 \\ / : * ? \" < > |");
+  else if(D.scenes.some(x=>x!=s&&x.name.trim()==s.name.trim()))add(s.id,"有同名场景");
+  if(s.kind=="battle"){if(bad(s.win)||bad(s.lose))add(s.id,"胜负后的目标已删除");return r}
+  if(bad(s.next))add(s.id,"结束后的目标已删除");
+  walk(s.events,e=>{const n=TYPES[e.t][0];
+    if(["say","narr","note"].includes(e.t)&&!e.text.trim())add(e.id,n+"没有文字");
+    if((["show","act"].includes(e.t)||(e.t=="say"&&e.char))&&!char(e.char))add(e.id,n+"没有选角色");
+    if(e.t=="choice")e.opts.forEach((p,i)=>{if(!p.text.trim())add(e.id,`选项 ${i+1} 没有文字`);if(bad(p.to))add(e.id,`选项 ${i+1} 的目标已删除`);if(p.useIf&&!p.flag.trim())add(e.id,`选项 ${i+1} 的条件没填变量名`)});
+    if(e.t=="act"&&e.act=="换表情"&&!e.mood)add(e.id,"没有选表情");
+    if(["cond","set"].includes(e.t)&&!e.flag.trim())add(e.id,n+"没填变量名");
+    if(e.t=="cond"&&(bad(e.yesTo)||bad(e.noTo)))add(e.id,"条件判断的目标已删除");
+    if(e.t=="jump"&&bad(e.to))add(e.id,"跳转目标已删除");
+    if(e.t=="cg"&&e.act=="显示"&&!asset(e.img)&&!e.note.trim())add(e.id,"没有选插画");
+    if(e.t=="bg"&&!asset(e.img))add(e.id,"没有选背景");
+    if(e.t=="sound"&&e.act!="停止音乐"&&!e.file&&!e.note.trim())add(e.id,"音频没有选文件也没有描述");
+    if((e.fx=="自定义"||(e.act=="其他动作"&&!e.move))&&!e.note.trim())add(e.id,n+"需要写说明")});
+  return r}
+
+/* ---------- 舞台：预览和试演共用 ---------- */
+const st0=s=>({bg:s.bg,po:{},ac:{},line:null,mid:null,black:false,chs:null,cg:null,cap:s.bgm?"♪ "+s.bgm:"",fx:null,tip:""});
+/* auto：说话时自动冒出的立绘，对话框一收就跟着消失；用「立绘」事件登场的留到退场 */
+const BOXOFF=["act","bg","cg","fx","wait","note","sound"];
+function dropAuto(st){for(const k in st.po)if(st.po[k].auto)delete st.po[k]}
+function put1(st,c,slot,pic,auto){for(const k in st.po)if(k!=c.id&&st.po[k].slot==slot)delete st.po[k];st.po[c.id]={slot,pic:pic||st.po[c.id]?.pic||"",auto:!!auto}}
+function apply(st,e,keep){const c=char(e.char),was=keep?st.tip:"";if(!keep){st.line=st.mid=st.chs=st.fx=null;if(st.cg?.auto)st.cg=null;for(const k in st.ac)st.ac[k].move="";if(BOXOFF.includes(e.t)||(e.t=="narr"&&e.style=="画面中央"))dropAuto(st)}st.tip="";
+  switch(e.t){
+    case"say":if(picOf(c,e.pic)&&!e.hide)put1(st,c,st.po[c.id]?.slot||c.slot,e.pic,st.po[c.id]?st.po[c.id].auto:true);st.line={c,name:e.alias||c?.name||"",text:e.text,talk:c?.id,hide:e.hide};break;
+    case"narr":if(e.style=="画面中央")st.mid=e.text;else st.line={text:e.text};break;
+    case"choice":if(e.text)st.line={text:e.text};st.chs=e.opts;break;
+    case"show":if(!c)break;if(e.act=="退场")delete st.po[c.id];else if(e.act=="换表情"){if(st.po[c.id])st.po[c.id].pic=e.pic;else put1(st,c,c.slot,e.pic)}else put1(st,c,e.slot,e.pic);break;
+    case"act":{if(!c)break;if(e.act=="消失"){delete st.ac[c.id];break}const a=st.ac[c.id]||(st.ac[c.id]={x:50,y:80,face:e.face,dir:c.side=="enemy"?"左":"右",isNew:true});if(MOVES.includes(e.act)){if(!a.isNew&&+e.x!=a.x)a.dir=+e.x<a.x?"左":"右";a.x=+e.x;a.y=+e.y;a.down=false}delete a.isNew;if(e.act!="换表情")a.face=e.face;if(a.face!="正面")a.dir=a.face;a.mood=e.mood||a.mood||"";a.move=e.act=="其他动作"?e.move||"":MOVEOF[e.act]||"";if(e.act=="倒下")a.down=true;st.tip=`${c.name}：${e.act}${e.note?"，"+e.note:""}`;break}
+    case"bg":st.bg=e.img;break;
+    case"cg":st.cg=e.act=="收起"?null:{id:e.id,img:e.img,whole:e.fit=="完整",note:e.note,trans:e.trans,sec:e.sec,auto:e.stay!="一直留着",top:st.black};break;
+    case"fx":if(e.fx=="黑屏"){st.black=true;if(st.cg)st.cg.top=false}if(e.fx=="从黑屏恢复")st.black=false;st.fx=e.fx;st.tip=e.fx+(e.note?"："+e.note:"");break;
+    case"sound":if(e.act=="停止音乐")st.cap="";else{const n=e.note||asset(e.file)?.name||"";if(e.act=="播放音乐")st.cap="♪ "+n;else st.tip="音效："+n}break;
+    case"note":st.tip=e.text;break;
+    case"wait":st.tip=`等待 ${e.sec} 秒`;break}
+  if(was)st.tip=was+(st.tip?" ／ "+st.tip:"")}
+function stageHtml(st,opts){
+  const po=Object.entries(st.po).map(([id,p])=>{const q=lookOf(char(id),p.pic);if(!q)return"";
+    return img(q.a,"po"+(q.flip?" flip":"")+(st.line?.talk&&st.line.talk!=id?" dim":""),`data-po="${id}" style="left:${SLOTX[p.slot]}%"`)}).join("");
+  /* 我方侧面图朝右、敌方侧面图朝左 */
+  const ac=Object.entries(st.ac).map(([id,a])=>{const c=char(id),p=c&&poseOf(c,a);if(!p)return"";return spr(p.q,c.name,"ac"+(a.down?" down":p.flip?" flip":""),`left:${a.x}%;top:${a.y}%;height:calc(26% * SCALE)`,`data-ac="${id}"`)}).join("");
+  const L=st.line,G=st.cg,ga=G&&asset(G.img),cg=!G?"":ga?img(ga,"cg"+(G.whole?" whole":"")):`<div class="cg">插画：${esc(G.note||"（还没有选图）")}</div>`,blk=st.black?'<div class="blk"></div>':"";
+  return img(asset(st.bg),"bg")+ac+po+(G?.top?blk+cg:cg+blk)+(st.mid!=null?`<div class="mid">${esc(st.mid)}</div>`:"")
+  +(L?`<div class="dlg" style="--c:${L.name?charColor(L.c):"#a99c78"}">${L.name?`<div class="nm">${esc(L.name)}</div>`:""}${esc(L.text)}</div>`:"")
+  +(st.chs?`<div class="chs">${(opts||st.chs).map(p=>`<button data-ch="${p.id}">${esc(p.text||"（选项文字）")}</button>`).join("")}</div>`:"")
+  +`<div class="cap">${st.cap?`<span>${esc(st.cap)}</span>`:""}${st.tip?`<span>${esc(st.tip)}</span>`:""}</div>`}
+function stateAt(s,id){const st=st0(s),p=id&&pathTo(s,id);if(!p)return st;
+  p.forEach((f,d)=>{for(let i=0;i<f.i;i++)apply(st,f.list[i],isSync(f.list,i));if(d==p.length-1)apply(st,f.list[f.i],isSync(f.list,f.i));else st.line=st.mid=st.chs=null});return st}
+function side(){const s=scene(),el=$("#side");if(view!="scene"||!s){el.innerHTML="";return}
+  if(s.kind=="battle"){el.innerHTML=`<p class="hint" style="margin:0">战斗场景已经在 Unity 里制作，这里只决定胜利和失败之后接哪个场景。</p>`+issHtml(s);return}
+  const e=sel&&reg[sel],pk=e?.t=="act"&&MOVES.includes(e.act);
+  el.innerHTML=`<div class="stage${pk?" pick":""}" id="stage">${stageHtml(stateAt(s,sel))}</div><p class="hint">${pk?"在画面上点一下，设定小人的位置。":e?"画面是执行到选中事件时的样子，实际效果在 Unity 里制作。":"点左边任意一行，看执行到那里的画面。"}</p>`+issHtml(s)}
+const issHtml=s=>{const r=issues(s);return r.length?`<h2>待补 ${r.length} 处</h2><ul class="iss">${r.map(([id,m])=>{const p=pathTo(s,id);return`<li><button data-a="goto" data-id="${id}">${p?"第 "+p.map(f=>f.i+1).join("-")+" 条：":""}${esc(m)}</button></li>`}).join("")}</ul>`:""};
+function select(id){if(sel==id)return;sel=id;document.querySelectorAll(".row.sel").forEach(r=>r.classList.remove("sel"));document.querySelector(`[data-row="${id}"]`)?.classList.add("sel");side()}
+
+/* ---------- 试演 ---------- */
+let P=null;
+function play(fromSel){commit();const s=scene();if(!s)return;P={vars:{},stack:[],n:0};enter(s.id);const p=fromSel&&sel&&pathTo(s,sel);
+  if(p){P.stack=p.map((f,d)=>({list:f.list,i:d==p.length-1?f.i:f.i+1,after:f.after}));P.st=stateBefore(s,p)}
+  $("#play").hidden=false;$("#play").innerHTML='<button class="x" data-a="stop">退出试演 Esc</button><div class="stage"></div>';step()}
+function stateBefore(s,p){const st=st0(s);p.forEach(f=>{for(let i=0;i<f.i;i++)apply(st,f.list[i],isSync(f.list,i))});st.line=st.mid=st.chs=null;if(st.cg?.auto)st.cg=null;return st}
+function enter(id){const s=reg[id]||D.scenes.find(x=>x.id==id);P.s=s;P.stack=s.kind=="battle"?[]:[{list:s.events,i:0,after:"next"}];P.st=st0(s.kind=="battle"?{}:s)}
+function go(t){if(!t||t=="next")return true;if(t=="end"){P.stack=[];return true}
+  if(t[0]=="S"){if(!D.scenes.some(s=>s.id==t.slice(2)))return finish("跳转的目标场景已删除");enter(t.slice(2));return true}
+  const p=pathTo(P.s,t.slice(2));if(!p)return finish("跳转的目标段落已删除");P.stack=p.map((f,d)=>({list:f.list,i:d==p.length-1?f.i:f.i+1,after:f.after}));return true}
+function test(c){const a=P.vars[c.flag]??"",b=c.val,na=a===""?0:Number(a),nb=Number(b);
+  return c.op=="="?String(a)==String(b):c.op=="≠"?String(a)!=String(b):c.op=="≥"?na>=nb:na<=nb}
+function finish(m){P.st.line=null;dropAuto(P.st);draw(`<div class="mid">${esc(m)}</div>`);P.wait="stop";return false}
+/* 插画出现或收起时，把换之前的整个画面盖在上面淡掉 */
+function draw(x="",opts,T){const g=$("#play .stage"),was=P.cg,now=P.st.cg,kids=[...g.children].filter(k=>k.className!="lay");P.cg=now;g.innerHTML=stageHtml(P.st,opts)+x;
+  T=T||now||was;if(was?.id==now?.id||T.trans=="直接切换")return g;
+  if(!kids.length){g.querySelector(".cg")?.animate([{opacity:0},{opacity:1}],cgSec(T)*1000);return g}
+  const ms=cgSec(T)*1000,add=(...k)=>{const d=document.createElement("div");d.className="lay";d.append(...k);g.append(d);return d},end=(d,f)=>d.animate(f,{duration:ms,fill:"forwards"}).onfinish=()=>d.remove();
+  if(T.trans=="经过黑屏"){end(add(...kids),[{opacity:1},{opacity:1,offset:.5},{opacity:0,offset:.5},{opacity:0}]);const k=add();k.style.background="#000";end(k,[{opacity:0},{opacity:1,offset:.5},{opacity:0}])}
+  else end(add(...kids),[{opacity:1},{opacity:0}]);
+  return g}
+const cgSec=e=>e.trans=="直接切换"?.05:Math.max(.05,Number(e.sec)||.05);
+function step(){if(!P)return;clearTimeout(P.t);P.wait=null;
+  /* 自动收起的插画先淡出，再演下一条；下一条还是插画就直接交叠过去 */
+  if(P.st.cg?.auto){const c=P.st.cg,f=P.stack.at(-1),n=f?.list[f.i];if(!(n?.t=="cg"&&n.act=="显示")){P.st.cg=P.st.line=P.st.mid=null;draw("",null,c);P.wait="time";P.t=setTimeout(step,cgSec(c)*1000);return}}
+  for(let guard=0;guard<3000;guard++){
+    if(P.s.kind=="battle"){P.wait="choice";P.pick=v=>{if(go(P.s[v]=="end"?"stop:":P.s[v])&&P)step()};
+      const g=draw(`<div class="mid" style="background:#141a1b;padding-bottom:26cqw">战斗：${esc(P.s.name)}</div><div class="chs" style="top:40%"><button data-ch="win">试演：战斗胜利</button><button data-ch="lose">试演：战斗失败</button></div>`);
+      P.pick=v=>{const t=P.s[v];if(!t||t=="end")return finish("到此结束");if(go(t))step()};return}
+    const f=P.stack.at(-1);
+    if(!f){const t=P.s.next;if(!t||t=="end")return finish(`「${P.s.name}」结束`);if(!go(t))return;continue}
+    if(f.i>=f.list.length){P.stack.pop();if(!go(f.after))return;continue}
+    const e=f.list[f.i++],was=clone({ac:P.st.ac,po:P.st.po});apply(P.st,e);
+    const G=[e];while(f.i<f.list.length&&isSync(f.list,f.i)){G.push(f.list[f.i]);apply(P.st,f.list[f.i++],true)}
+    /* 旁白和别的事件一起演：点击继续；填了停留秒数就等旁白和动作都结束 */
+    const N=e.t!="narr"&&G.find(x=>x.t=="narr");
+    if(N&&e.t!="say"){motion(draw("",null,e.t=="cg"?e:null),G,was);P.wait="click";if(+N.hold>0)P.t=setTimeout(step,Math.max(+N.hold,...G.map(x=>secs(x)+(x.t=="cg"&&x.act=="显示"&&x.stay=="停几秒后收起"?+x.hold||0:0)))*1000);return}
+    if(e.t=="say"||e.t=="narr"){motion(draw(),G,was);P.wait="click";if(e.t=="narr"&&+e.hold>0)P.t=setTimeout(step,e.hold*1000);return}
+    if(e.t=="choice"){const os=e.opts.filter(p=>!p.useIf||test(p));if(!os.length)continue;draw("",os);P.wait="choice";P.pick=id=>{const p=e.opts.find(x=>x.id==id);P.stack.push({list:p.events,i:0,after:p.to});step()};return}
+    if(e.t=="cond"){const y=test(e);P.stack.push({list:y?e.yes:e.no,i:0,after:y?e.yesTo:e.noTo});continue}
+    if(e.t=="set"){P.vars[e.flag]=e.op=="增加"?(Number(P.vars[e.flag])||0)+(Number(e.val)||0):e.val;continue}
+    if(e.t=="jump"){if(!go(e.to))return;continue}
+    if(e.t=="cg"){if(e.act=="收起"&&!P.cg&&G.length==1)continue;motion(draw("",null,e),G,was);const s=Math.max(...G.map(secs));P.wait="click";if(e.act=="收起"||e.stay!="点击后收起"){P.wait="time";P.t=setTimeout(step,(s+(e.act=="显示"&&e.stay=="停几秒后收起"?+e.hold||0:0))*1000)}return}
+    if(["fx","wait","act","note","bg","show","sound"].includes(e.t)){motion(draw(),G,was);P.wait="time";P.t=setTimeout(step,Math.max(...G.map(secs))*1000);return}}
+  finish("这里的跳转形成了死循环，请检查段落和跳转")}
+const secs=e=>e.t=="cg"?cgSec(e):e.t=="note"?1.6:e.t=="show"?.35:e.t=="sound"?.5:Math.max(.2,Number(e.sec)||.2);
+/* 小人走动、登场、震动的简单动画，同一组一起开始，各用各的秒数 */
+function motion(g,G,was){for(const e of G){const ms=secs(e)*1000;
+  if(e.t=="act"){const el=g.querySelector(`[data-ac="${e.char}"]`),a=was.ac[e.char],n=P.st.ac[e.char];if(!el||!n)continue;
+    if(e.act=="出现"||!a)el.animate([{opacity:0},{opacity:1}],ms);else if(MOVES.includes(e.act))el.animate([{left:a.x+"%",top:a.y+"%"},{left:n.x+"%",top:n.y+"%"}],ms);
+    if(n.move)setTimeout(()=>{const p=el.isConnected&&char(e.char)&&poseOf(char(e.char),{...n,move:""});if(p){setFrames(el,p.q);el.classList.toggle("flip",!n.down&&p.flip)}},ms)}
+  if(e.t=="show"&&e.act=="登场")g.querySelector(`[data-po="${e.char}"]`)?.animate([{opacity:0},{opacity:1}],ms);
+  if(e.fx=="震动"){g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake")}}}
+function stop(){clearTimeout(P?.t);P=null;$("#play").hidden=true;$("#play").innerHTML=""}
+$("#play").addEventListener("click",ev=>{if(ev.target.closest("[data-a=stop]"))return stop();const b=ev.target.closest("[data-ch]");
+  if(b){if(P.wait=="choice")P.pick(b.dataset.ch);return}advance()});
+const advance=()=>{if(P.wait=="stop")stop();else if(P.wait=="click"||P.wait=="time")step()};
+
+/* ---------- 粘贴剧本 ---------- */
+function parse(text){const out=[];for(let l of text.split(/\r?\n/)){l=l.trim();if(!l)continue;
+    const m=l.match(/^([^：:（(]{1,10})(?:[（(]([^）)]*)[）)])?\s*[：:]\s*(.+)$/);
+    if(m&&m[1].trim()!="旁白"){const n=m[1].trim();out.push({t:"say",name:n,pic:(m[2]||"").trim(),text:m[3].replace(/^[“"「](.*)[”"」]$/,"$1")})}
+    else out.push({t:"narr",text:m?m[3]:l.replace(/^[【\[](.*)[】\]]$/,"$1")})}return out}
+function pasteDlg(){const d=$("#dlg");d.innerHTML=`<h3>粘贴一段剧本</h3><p>每行一句。写成「哪吒：台词」或「哪吒（愤怒）：台词」会变成对话，其他行变成旁白。没出现过的名字会自动建成新角色。</p><textarea id="pt" aria-label="剧本文字" placeholder="海面上忽然翻起大浪。&#10;夜叉：谁在此处搅扰龙宫？&#10;哪吒：是我。"></textarea><p id="pn" class="hint"></p><div class="end"><button data-a="dlgX">取消</button><button class="pri" data-a="pasteOk">加到场景末尾</button></div>`;
+  d.showModal();$("#pt").oninput=()=>{const r=parse($("#pt").value),N=[...new Set(r.filter(x=>x.t=="say"&&!D.chars.some(c=>c.name==x.name)).map(x=>x.name))];$("#pn").textContent=`${r.filter(x=>x.t=="say").length} 句对话，${r.filter(x=>x.t=="narr").length} 段旁白`+(N.length?`。会新建角色：${N.join("、")}`:"")}}
+function pasteOk(){const s=scene(),r=parse($("#pt").value);for(const x of r){if(x.t=="narr"){s.events.push({...make("narr"),text:x.text});continue}
+    let c=D.chars.find(c=>c.name==x.name);if(!c)D.chars.push(c=newChar(x.name));
+    let p="";if(x.pic){let q=c.pics.find(q=>q.name==x.pic);if(!q)c.pics.push(q={id:uid(),name:x.pic,img:""});p=q.id}
+    s.events.push({...make("say"),char:c.id,pic:p,text:x.text})}
+  $("#dlg").close();commit();render()}
+const newChar=n=>setup({id:uid(),name:n,side:"other",slot:"右",note:"",pics:[]});
+
+/* ---------- 操作 ---------- */
+function where(id){for(const k in lists){const i=lists[k].findIndex(e=>e.id==id);if(i>=0)return{k,L:lists[k],i}}}
+function reid(e){const map={};const mk=x=>{map[x.id]=x.id=map[x.id]||uid()};walk([e],x=>{const old=x.id;x.id=uid();map[old]=x.id;if(x.opts)x.opts.forEach(p=>p.id=uid())});
+  const fix=v=>v&&v[0]=="L"&&map[v.slice(2)]?"L:"+map[v.slice(2)]:v;walk([e],x=>{x.to&&(x.to=fix(x.to));x.yesTo&&(x.yesTo=fix(x.yesTo));x.noTo&&(x.noTo=fix(x.noTo));x.opts?.forEach(p=>p.to=fix(p.to))});return e}
+function add(t,key,i){const L=lists[key],e=make(t,L,i);L.splice(i,0,e);sel=e.id;commit();render();
+  const q=x=>document.querySelector(`[data-row="${e.id}"] ${x}`),f=q("textarea")||q("input,select");f?.focus();document.querySelector(`[data-row="${e.id}"]`)?.scrollIntoView({block:"nearest"})}
+const ask=m=>confirm(m);
+const A={
+  undo:doUndo,play:()=>play(false),playHere:()=>play(true),stop,connect,paste:pasteDlg,pasteOk,dlgX:()=>$("#dlg").close(),
+  scene(b){sceneId=b.id;view="scene";sel=null;$("#main").scrollTop=0;render()},chars(){view="chars";$("#main").scrollTop=0;render()},assets(){view="assets";$("#main").scrollTop=0;render()},
+  goto(b){const r=document.querySelector(`[data-row="${b.id}"]`);if(!r)return field(b.id,"name")?.focus();select(b.id);r.scrollIntoView({block:"center"});r.querySelector("textarea,input,select")?.focus({preventScroll:true})},
+  newScene(){const s={id:uid(),name:"",kind:"event",bg:scene()?.bg||"bgp",bgm:"",note:"",next:"end",events:[]};D.scenes.push(s);sceneId=s.id;view="scene";sel=null;commit();render();field(s.id,"name")?.focus()},
+  scUp(){mvScene(-1)},scDown(){mvScene(1)},
+  scDup(){const s=clone(scene());s.id=uid();s.name+="_副本";if(s.events)s.events=reid({id:"x",t:"cond",yes:s.events,no:[]}).yes;D.scenes.splice(D.scenes.indexOf(scene())+1,0,s);sceneId=s.id;sel=null;commit();render()},
+  scDel(){const s=scene();if(!ask(`删除场景「${s.name}」？可以用「撤销」找回。`))return;D.scenes.splice(D.scenes.indexOf(s),1);sceneId=D.scenes[0]?.id;sel=null;commit();render()},
+  add(b){add(b.t,b.l,+b.i);closeMenu()},menu(b,el){openMenu(b.l,+b.i,el)},
+  up(b){mv(b.id,-1)},down(b){mv(b.id,1)},
+  dup(b){const w=where(b.id),e=reid(clone(w.L[w.i]));w.L.splice(w.i+1,0,e);sel=e.id;commit();render()},
+  del(b){const w=where(b.id),e=w.L[w.i];let n=0;walk([e],()=>n++);w.L.splice(w.i,1);sel=(w.L[w.i]||w.L[w.i-1])?.id||null;commit();render();toast(n>1?`已删除，包括分支里的 ${n-1} 个事件。按 Ctrl+Z 找回`:"已删除，按 Ctrl+Z 找回")},
+  optAdd(b){const p=opt();reg[b.id].opts.push(p);commit();render();field(p.id,"text")?.focus()},
+  optDel(b){const L=reg[b.own].opts;L.splice(L.findIndex(p=>p.id==b.id),1);commit();render();toast("已删除选项，按 Ctrl+Z 找回")},
+  optIf(b){const p=reg[b.id];p.useIf=!p.useIf;commit();render()},
+  newChar(){const c=newChar("");D.chars.push(c);commit();render();const f=field(c.id,"name");f.scrollIntoView({block:"center"});f.focus()},
+  charDel(b){const c=reg[b.id];let n=0;D.scenes.forEach(s=>s.events&&walk(s.events,e=>e.char==c.id&&n++));const own=D.assets.filter(a=>a.char==c.id);
+    if((n||own.length)&&!ask(`删除「${c.name}」？${n?`剧本里用了 ${n} 次，这些地方要重新选角色。`:""}${own.length?`${own.length} 张上传的图会一起删除。`:""}`))return;D.chars.splice(D.chars.indexOf(c),1);D.assets=D.assets.filter(a=>a.char!=c.id);commit();render();own.reduce((q,a)=>q.then(()=>gone(a)),Promise.resolve())},
+  picAdd(b){const p={id:uid(),name:"",img:""};reg[b.id].pics.push(p);commit();render();field(p.id,"name").focus()},
+  picDel(b){const L=reg[b.own].pics,p=reg[b.id],a=D.assets.find(a=>a.id==p.img),n=uses(p.id);if(n&&!ask(`「${p.name||"这个表情"}」在剧本里用了 ${n} 次，删除后这些地方改用默认立绘。确定删除？`))return;
+    L.splice(L.indexOf(p),1);unuse(p.id);if(a)D.assets.splice(D.assets.indexOf(a),1);commit();render();gone(a)},
+  upload(b){if(!dir){toast(canFS()?"先点上方按钮连接 Story 文件夹，才能上传":"这个窗口不能上传，请用 Edge 或 Chrome 打开");return}const f=$("#file");f.accept=b.ac;f.multiple=!b.p&&!b.e;f.value="";f.onchange=async()=>{const n=D.assets.length;await upload([...f.files],b.k,b.c,b.p,b.y);if(b.e&&reg[b.e]&&D.assets.length>n){reg[b.e].img=D.assets.at(-1).id;commit();render()}};f.click()},
+  assetDel(b){const a=asset(b.id),n=uses(a.id);if(n&&!ask(`「${a.name}」用在 ${n} 个地方，删除后这些地方要重新选。确定删除？`))return;unuse(a.id);
+    const i=D.assets.indexOf(a);if(i>=0)D.assets.splice(i,1);else D.hidden.push(a.id);commit();render();gone(i>=0?a:null)},
+  cellEdit(b){framesDlg(b.c,b.y)},
+  cellDel(b){const c=char(b.c),L=c.cells[b.y].frames;delete c.cells[b.y];dropFrames(L)},
+  cellOwn(b){const c=char(b.c);c.cells[b.y]={frames:ownFrames(c,b.m),cols:1};commit();render()},
+  frL(b){swapFr(b,-1)},frR(b){swapFr(b,1)},
+  frDel(b){const c=char(b.c),q=c.cells[b.y],L=q.frames.filter(asset),[id]=L.splice(+b.i,1);q.frames=L;if(!L.length)delete c.cells[b.y];dropFrames([id]);framesDlg(b.c,b.y)},
+  moveAdd(b){const m={id:uid(),k:"",name:""};reg[b.id].moves.push(m);commit();render();field(m.id,"name")?.focus()},
+  faceAdd(b){const f={id:uid(),k:"",name:""};reg[b.id].faces.push(f);commit();render();field(f.id,"name")?.focus()},
+  moveDel(b){axisDel(b,"moves",0)},faceDel(b){axisDel(b,"faces",1)},
+  unhide(b){D.hidden=D.hidden.filter(id=>asset(id)?.kind!=b.k);commit();render()},
+  export(){commit();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download=DATA_FILE;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
+  import(){const f=$("#file");f.accept=".json";f.multiple=false;f.value="";f.onchange=async()=>{let d;try{d=JSON.parse(await f.files[0].text())}catch{}if(!valid(d))return toast("这不是剧本编辑器的数据文件");if(!ask("用这个文件替换当前全部剧本？可以用「撤销」找回。"))return;const old=JSON.stringify(D);adopt(d);undo.push(old);touch();render()};f.click()},
+  async useFile(){const c=await readFile();let d;try{d=JSON.parse(c.text)}catch{}if(!valid(d))return toast("文件内容读不出来，建议用这里的覆盖");clearTimeout(saveT);undo.push(JSON.stringify(D));adopt(d);mtime=c.t;conflict=dirty=false;markSynced();try{localStorage.setItem(LS,JSON.stringify(D))}catch{}showBar();render();status()},
+  async useMine(){mtime=0;conflict=false;backedUp=false;dirty=true;showBar();await save()}
+};
+function mv(id,d){const w=where(id),j=w.i+d;if(j<0||j>=w.L.length)return;const[e]=w.L.splice(w.i,1);w.L.splice(j,0,e);commit();render();document.querySelector(`[data-a="${d<0?"up":"down"}"][data-id="${id}"]`)?.focus()}
+function mvScene(d){const i=D.scenes.indexOf(scene()),[s]=D.scenes.splice(i,1);D.scenes.splice(i+d,0,s);commit();render()}
+/* 素材或表情在哪里被用到；删除时把这些引用清空 */
+const REFS=["bg","img","file","pic","mood","move"];
+async function goneAll(L){for(const a of L)await gone(a);if(!L.length)gone(null)}
+function dropFrames(ids){const used=new Set(D.chars.flatMap(c=>Object.values(c.cells).flatMap(q=>q.frames))),L=D.assets.filter(a=>ids.includes(a.id)&&!used.has(a.id));D.assets=D.assets.filter(a=>!L.includes(a));commit();render();goneAll(L)}
+function swapFr(b,d){const q=char(b.c).cells[b.y],L=q.frames.filter(asset),i=+b.i;[L[i],L[i+d]]=[L[i+d],L[i]];q.frames=L;commit();render();framesDlg(b.c,b.y)}
+function axisDel(b,axis,at){const c=char(b.c),x=reg[b.id],keys=Object.keys(c.cells).filter(k=>k.split("|")[at]==x.id),n=uses(x.id);
+  if((n||keys.length)&&!ask(`删除「${x.name||"未命名"}」？${keys.length?`里面 ${keys.length} 格图会一起删除。`:""}${n?`剧本里用了 ${n} 次，这些地方会清空。`:""}`))return;
+  c[axis]=c[axis].filter(y=>y!=x);unuse(x.id);const ids=keys.flatMap(k=>c.cells[k].frames);keys.forEach(k=>delete c.cells[k]);dropFrames(ids)}
+function eachUse(id,fn){const on=x=>REFS.forEach(k=>x[k]===id&&fn(x,k));D.scenes.forEach(s=>{on(s);s.events&&walk(s.events,on)});D.chars.forEach(on)}
+const uses=id=>{let n=0;eachUse(id,()=>n++);return n};
+const unuse=id=>eachUse(id,(x,k)=>x[k]="");
+/* 上传过的文件删除时先挪到「已删除」，撤销时再挪回来 */
+async function folder(parts,create){let d=dir;for(const x of parts)d=await d.getDirectoryHandle(x,{create});return d}
+async function moveFile(from,to){const A=from.split("/"),B=to.split("/"),an=A.pop(),bn=B.pop(),ad=await folder(A),f=await(await ad.getFileHandle(an)).getFile();await put(await folder(B,true),bn,f);await ad.removeEntry(an)}
+const inStory=a=>a.file.replace(/^Story\//,""),trash=a=>`${ASSET_DIR}/已删除/${a.id}_${a.file.split("/").pop()}`;
+async function gone(a){if(!a)return toast("已删除，按 Ctrl+Z 找回");if(!dir)return toast("已从列表删除。没有连接文件夹，文件还在原处");
+  try{await moveFile(inStory(a),trash(a));toast("已删除，按 Ctrl+Z 找回")}catch(e){toast("已从列表删除，但文件没能移走："+e.message)}}
+async function bringBack(before){const L=D.assets.filter(a=>!before.includes(a.id));if(!dir||!L.length)return;let n=0;for(const a of L)try{await moveFile(trash(a),inStory(a));n++}catch{}if(n)render()}
+async function upload(files,kind,cid,pid,key){if(!files.length)return;files.sort((a,b)=>a.name.localeCompare(b.name,"zh",{numeric:true}));try{const c=cid&&reg[cid],safe=t=>t.replace(/[\\/:*?"<>|.]/g,"_").trim()||"未命名";
+  const parts=[ASSET_DIR,{bg:"背景",cg:"插画",sprite:"Sprite",audio:"音频",portrait:"立绘"}[kind],...(c?[safe(c.name)]:[]),...(key?[key.split("|").map(i=>safe(reg[i].name)).join("_")]:[])],d=await folder(parts,true);let old=null;
+  for(const f of files){let base=f.name.replace(/\.[^.]*$/,""),ext=f.name.slice(base.length),n=f.name,i=2;for(;;){try{await d.getFileHandle(n);n=`${base}_${i++}${ext}`}catch(e){if(e.name=="NotFoundError")break;throw e}}
+    let dim={};if(key)try{const b=await createImageBitmap(f);dim={w:b.width,h:b.height};b.close()}catch{throw Error(f.name+" 不是能识别的图片")}
+    await put(d,n,f);const a={...dim,id:uid(),kind,name:base,file:["Story",...parts,n].join("/")};D.assets.push(a);
+    if(key){a.char=c.id;const q=c.cells[key]||(c.cells[key]={frames:[],cols:1});if(q.frames.every(i=>BUILTIN.some(b=>b.id==i)))q.frames=[];q.frames.push(a.id);if(q.frames.length>1)q.cols=1}
+    else if(c){a.char=c.id;const p=pid&&reg[pid];if(p){old=D.assets.find(x=>x.id==p.img);if(old)D.assets.splice(D.assets.indexOf(old),1);p.img=a.id;if(!p.name)p.name=base}
+      else{const q=c.pics.find(q=>q.name==base&&!asset(q.img));if(q)q.img=a.id;else c.pics.push({id:uid(),name:base,img:a.id})}}}
+  commit();render();if(old)await gone(old);toast(`已上传 ${files.length} 个文件`)}catch(e){toast("上传失败："+e.message)}}
+function openMenu(l,i,el){const m=$("#menu");m.innerHTML=Object.entries(TYPES).map(([t,[n,d]])=>`<button data-a="add" data-t="${t}" data-l="${l}" data-i="${i}">${n}<small>${d}</small></button>`).join("");m.hidden=false;
+  const r=el.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+"px";m.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-m.offsetHeight-8))+"px";m.querySelector("button").focus()}
+const closeMenu=()=>$("#menu").hidden=true;
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4000)}
+
+/* ---------- 事件绑定 ---------- */
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!ev.target.closest("#menu")&&b?.dataset.a!="menu")closeMenu();
+  if(b&&!b.closest("#play")){const fn=A[b.dataset.a];if(fn)fn(b.dataset,b);return}
+  const g=ev.target.closest("#stage");if(g){const e=reg[sel];if(e?.t=="act"&&MOVES.includes(e.act)){const r=g.getBoundingClientRect();e.x=Math.round((ev.clientX-r.left)/r.width*100);e.y=Math.round((ev.clientY-r.top)/r.height*100);commit();render()}return}
+  const row=ev.target.closest(".row");if(row)select(row.dataset.row)});
+document.addEventListener("focusin",ev=>{const r=ev.target.closest(".row");if(r)select(r.dataset.row)});
+document.addEventListener("input",ev=>{const t=ev.target,{id,f}=t.dataset;if(!id||!f)return;const x=reg[id];if(!x)return;
+  x[f]=t.type=="checkbox"?t.checked:t.type=="number"?(t.value===""?0:Number(t.value)):t.value;
+  if(f=="kind"&&reg[id].events===undefined&&x.kind=="event")Object.assign(x,{events:[],bg:x.bg??"bgp",bgm:x.bgm||"",next:x.next||"end"});
+  if(f=="kind"&&x.kind=="battle")Object.assign(x,{win:x.win||"end",lose:x.lose||"end"});
+  if(f=="char"&&x.t=="act")x.mood=x.move="";
+  if(f=="char"&&x.pic!==undefined){x.pic="";if(x.t=="show"&&char(x.char))x.slot=char(x.char).slot}
+  if(t.tagName=="TEXTAREA")grow(t);dirty=true;clearTimeout(saveT);saveT=setTimeout(()=>{commit();save()},800);status();if(view=="scene")side()});
+document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset?.f)return;commit();if(t.hasAttribute("data-r")||t.dataset.f=="name")setTimeout(render)});
+document.addEventListener("keydown",ev=>{
+  if(P){if(ev.key=="Escape")stop();else if((ev.key==" "||ev.key=="Enter")&&!ev.target.closest("button")){ev.preventDefault();advance()}return}
+  if(ev.key=="Escape")closeMenu();
+  if(!(ev.ctrlKey||ev.metaKey))return;
+  if(ev.key=="s"){ev.preventDefault();commit();dirty=true;save()}
+  if(ev.key=="z"&&!/^(TEXTAREA|INPUT)$/.test(ev.target.tagName)){ev.preventDefault();doUndo()}
+  if(ev.key=="Enter"&&ev.target.tagName=="TEXTAREA"){const e=reg[ev.target.dataset.id];if(e&&(e.t=="say"||e.t=="narr")){ev.preventDefault();commit();const w=where(e.id);add(e.t,w.k,w.i+1)}}});
+/* 拖动排序 */
+let drag=null;
+document.addEventListener("pointerdown",ev=>{const n=ev.target.closest(".no");if(n)n.closest(".row").draggable=true});
+document.addEventListener("pointerup",()=>document.querySelectorAll(".row[draggable=true]").forEach(r=>r.draggable=false));
+document.addEventListener("dragstart",ev=>{const r=ev.target.closest?.(".row[draggable=true]");if(!r)return;drag=r.dataset.row;ev.dataTransfer.effectAllowed="move";ev.dataTransfer.setData("text/plain","")});
+function dropGap(ev){let g=ev.target.closest?.(".gap");if(g)return g;const r=ev.target.closest?.(".row");if(!r)return null;const b=r.getBoundingClientRect();return ev.clientY<b.top+b.height/2?r.previousElementSibling:r.nextElementSibling}
+const clearOver=()=>document.querySelectorAll(".gap.over").forEach(g=>g.classList.remove("over"));
+document.addEventListener("dragover",ev=>{if(!drag)return;const g=dropGap(ev);clearOver();if(g){ev.preventDefault();g.classList.add("over")}});
+document.addEventListener("drop",ev=>{if(!drag)return;ev.preventDefault();const g=dropGap(ev);const id=drag;endDrag();if(!g||g.closest(`[data-row="${id}"]`))return;
+  const w=where(id),T=lists[g.dataset.l];let i=+g.dataset.i;if(T==w.L&&i>w.i)i--;const[e]=w.L.splice(w.i,1);T.splice(i,0,e);sel=id;commit();render()});
+const endDrag=()=>{drag=null;clearOver();document.querySelectorAll(".row[draggable=true]").forEach(r=>r.draggable=false)};
+document.addEventListener("dragend",endDrag);
+addEventListener("visibilitychange",()=>{if(document.hidden){commit();save()}});
+addEventListener("beforeunload",ev=>{commit();if(dirty){save();if(dir||conflict)ev.preventDefault()}});
+/* 另一个标签页也开着时跟着更新，避免互相覆盖 */
+addEventListener("storage",async ev=>{if(ev.key!=LS||!ev.newValue||dirty)return;const d=JSON.parse(ev.newValue);if(valid(d)){adopt(d);render();if(dir)try{await new Promise(r=>setTimeout(r,600));mtime=(await readFile())?.t||0}catch{}}});
+
+/* ---------- 启动 ---------- */
+(async()=>{let d=null;try{d=JSON.parse(localStorage.getItem(LS))}catch{}
+  adopt(valid(d)?d:fresh());render();status();showBar();
+  if(canFS()){try{const h=await idb("readonly",s=>s.get("dir"));if(h){pendingDir=h;if(await h.queryPermission({mode:"readwrite"})=="granted")await link(h)}}catch{}}
+  showBar()})();
+</script>
+</body>
+</html>
