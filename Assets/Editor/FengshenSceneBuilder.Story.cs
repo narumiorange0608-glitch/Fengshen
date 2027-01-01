@@ -99,15 +99,16 @@ namespace Fengshen.Editor
 
         private static void UpdateBuildSettings(List<FengshenStoryScript> scripts)
         {
-            // 按剧情顺序：战前 → 战斗 → 战后，其余原有场景排在后面
+            // 标题画面留在最前，然后按剧情顺序：战前 → 战斗 → 战后，其余原有场景排在后面
             var order = new List<string>();
             foreach (var s in scripts)
             {
                 foreach (string title in new[] { s.title, s.nextScene })
                     if (!string.IsNullOrEmpty(title) && !order.Contains(ScenePath(title)) && File.Exists(ScenePath(title))) order.Add(ScenePath(title));
             }
-            var list = order.Select(p => new EditorBuildSettingsScene(p, true)).ToList();
-            list.AddRange(EditorBuildSettings.scenes.Where(s => !order.Contains(s.path)));
+            var list = EditorBuildSettings.scenes.Where(s => IsTitleScene(s.path)).ToList();
+            list.AddRange(order.Select(p => new EditorBuildSettingsScene(p, true)));
+            list.AddRange(EditorBuildSettings.scenes.Where(s => !order.Contains(s.path) && !IsTitleScene(s.path)));
             EditorBuildSettings.scenes = list.ToArray();
         }
 
